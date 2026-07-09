@@ -93,8 +93,10 @@ export default function SetupPanel({
 
       <h3>Enhancements</h3>
       <p className="hint">
-        Equip the enhancements in your list to show them in the game view. If the bearer
-        dies mid-game, flip them to Dead — the card stays visible but grayed out.
+        Showing enhancements for your selected faction and detachment(s) — with no
+        detachment selected you can browse everything your faction offers. Equip the ones
+        in your list to show them in the game view; if the bearer dies mid-game, flip
+        them to Dead and the card stays visible but grayed out.
       </p>
 
       {enhancements.length === 0 && (

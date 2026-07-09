@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { EnhancementState, Item } from "./types";
-import { PHASES, PHASE_SHORT, SECTIONS, isEnhancement, isValidItem, itemPhases } from "./types";
+import { PHASES, PHASE_SHORT, SECTIONS, isEnhancement, isEnhancementAvailable, isValidItem, itemPhases } from "./types";
 import { useLocalStorage } from "./hooks";
 import ItemCard from "./components/ItemCard";
 import Settings from "./components/Settings";
@@ -74,7 +74,12 @@ export default function App() {
     });
   }, [baseItems, customItems, enhState]);
 
-  const enhancements = useMemo(() => allItems.filter(isEnhancement), [allItems]);
+  // Enhancements available under the current faction/detachment selection
+  // (drives the Setup list; the game view applies the same helper below).
+  const enhancements = useMemo(
+    () => allItems.filter((it) => isEnhancementAvailable(it, faction, dets)),
+    [allItems, faction, dets]
+  );
 
   // Factions present in the data ("Core" is faction-agnostic, not a faction).
   const factionOptions = useMemo(() => {
@@ -130,8 +135,13 @@ export default function App() {
             !phase || dps.includes(phase) || (phase !== "Any Phase" && dps.includes("Any Phase")),
         });
       }
-      // Enhancements only appear in the game view once equipped in Setup.
-      if (isEnhancement(it) && it.visibleInGame !== true) return false;
+      // Enhancements: must be valid for the selected faction/detachments AND
+      // equipped in Setup to appear in the game view. Equips of unavailable
+      // enhancements stay in storage but are invalidated (never rendered).
+      if (isEnhancement(it)) {
+        if (!isEnhancementAvailable(it, faction, dets)) return false;
+        if (it.visibleInGame !== true) return false;
+      }
       // Faction rules: army rules that belong to a faction are only granted
       // while that faction is selected in Army Setup (e.g. Oath of Moment).
       const itemFaction = it.faction ?? "";

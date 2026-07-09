@@ -88,6 +88,23 @@ export function isEnhancement(it: Item): boolean {
   return it.itemType === "enhancement" || it.section === "Enhancements";
 }
 
+/**
+ * Whether an enhancement is available under the current faction/detachment
+ * selection. Centralized so the Setup list and the game view always agree.
+ * - No detachment selected: every enhancement valid for the faction (browse mode).
+ * - Detachment(s) selected: only enhancements of those detachments
+ *   (Core / detachment-less enhancements stay available).
+ * - Faction selected: enhancements belonging to other factions are unavailable.
+ */
+export function isEnhancementAvailable(it: Item, faction: string, dets: string[]): boolean {
+  if (!isEnhancement(it)) return false;
+  const f = it.faction ?? "";
+  if (faction && f !== "" && f !== "Core" && f !== faction) return false;
+  const d = it.detachment ?? "";
+  if (dets.length > 0 && !(dets.includes(d) || d === "Core" || d === "")) return false;
+  return true;
+}
+
 export function isValidItem(x: unknown): x is Item {
   if (typeof x !== "object" || x === null) return false;
   const o = x as Record<string, unknown>;
