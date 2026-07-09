@@ -3,11 +3,22 @@ import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  server: {
+    // Always serve fresh files in dev; never let the browser cache dev assets.
+    headers: {
+      "Cache-Control": "no-store",
+    },
+  },
   plugins: [
     react(),
     VitePWA({
       registerType: "autoUpdate",
+      // Register the service worker in production builds only.
       injectRegister: "auto",
+      devOptions: {
+        // Never enable the service worker during `npm run dev`.
+        enabled: false,
+      },
       includeAssets: ["icons/apple-touch-icon.png"],
       manifest: {
         name: "Battle Helper",
@@ -28,7 +39,10 @@ export default defineConfig({
         // Cache the app shell only. Remote rule images are intentionally
         // NOT cached (NetworkOnly is the default for non-precached URLs).
         globPatterns: ["**/*.{js,css,html,png,svg,webmanifest}"],
-        navigateFallback: "/index.html"
+        navigateFallback: "/index.html",
+        // Take over immediately on update so deploys don't serve stale shells.
+        clientsClaim: true,
+        skipWaiting: true
       }
     })
   ]

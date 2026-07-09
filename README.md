@@ -34,6 +34,24 @@ npm run preview
 
 Note: the service worker is only active in the production build, not `npm run dev`.
 
+## Local development & stale caches
+
+The service worker is **never registered in dev**: `vite.config.ts` sets `devOptions.enabled: false`, the dev server sends `Cache-Control: no-store`, and dev mode actively unregisters any leftover service worker and clears its caches on page load. Production builds are unaffected — the SW is injected automatically into `dist/` and installability still works.
+
+If a service worker from an earlier production build/preview is already controlling `localhost` and you see stale files:
+
+1. Easiest: just run `npm run dev` and reload once — the dev entry unregisters old workers automatically.
+2. Manually: open DevTools → **Application** → **Service Workers** → **Unregister**, then Application → **Storage** → **Clear site data**, and hard-reload (Ctrl+Shift+R).
+3. Or from the DevTools console:
+   ```js
+   const regs = await navigator.serviceWorker.getRegistrations();
+   for (const r of regs) await r.unregister();
+   for (const k of await caches.keys()) await caches.delete(k);
+   location.reload();
+   ```
+
+Tip: test production PWA behavior with `npm run build && npm run preview` (different port than dev by default, which also keeps the two from fighting over the same origin).
+
 ## Your data
 
 Edit `src/data/sampleData.json` (rebuild needed), or host a JSON file anywhere (GitHub Gist raw URL, Dropbox direct link, any static host with CORS) and load it via **Settings → Load data from URL**. Entry format:
