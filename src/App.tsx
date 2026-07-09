@@ -12,7 +12,7 @@ const SAMPLE = sampleData as Item[];
 // Informational version of the bundled catalog (shown in Settings). The
 // bundled data is never persisted, so it cannot go stale; bump this when
 // sampleData.json changes materially so you can tell what a device is running.
-const SAMPLE_DATA_VERSION = 6;
+const SAMPLE_DATA_VERSION = 7;
 
 // TEMP DEBUG: open the app with ?debug in the URL to log per-enhancement
 // filter decisions to the console. Remove when no longer needed.

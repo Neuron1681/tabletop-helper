@@ -81,6 +81,38 @@ Edit `src/data/sampleData.json` (rebuild needed), or host a JSON file anywhere (
 - Tip: give always-on rules (army rules, detachment rules, enhancements) the phase `Any Phase` so they show up in Current Phase mode.
 - Only `id`, `name`, `section` are required; everything else is optional.
 
+## Adding Reference Images
+
+Every item can optionally show a reference image when its card is expanded (below the notes/timing/target text). Tap the image to view it fullscreen.
+
+1. Put the image file under `public/images/`, in the folder matching the item:
+
+```
+public/images/
+├── core/                      # core stratagems
+├── factions/
+│   ├── adeptus-astartes/      # faction/army rules
+│   └── adeptus-custodes/
+├── detachments/
+│   ├── hammer-of-avernii/     # detachment stratagems & rules
+│   ├── ironstorm-spearhead/
+│   └── librarius-conclave/
+├── enhancements/
+├── units/
+└── missions/
+```
+
+2. Prefer `.webp` files; use kebab-case filenames matching the item id.
+3. Set the item's `imageUrl` to the absolute path from the site root.
+
+Quick example (Ancient Fury):
+
+1. Add the image file: `public/images/detachments/hammer-of-avernii/strat_ancientFury.png`
+2. Set the item's `imageUrl`: `"/images/detachments/hammer-of-avernii/strat_ancientFury.png"`
+3. Rebuild/reload — the image appears when the Ancient Fury card is expanded.
+
+Remote URLs (`https://…`) also work in the same field. Items without an `imageUrl` show no image. Reference images aren't precached by the PWA (installs stay small) but are cached after first view, so anything you've looked at once keeps working offline.
+
 ## Deploy to Vercel
 
 1. Push the project to a GitHub repo.

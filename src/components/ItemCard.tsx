@@ -85,8 +85,6 @@ export default function ItemCard({
 
       {expanded && (
         <div className="card-detail">
-          {item.imageUrl && <RemoteImage src={item.imageUrl} alt={item.name} />}
-
           {editing ? (
             <div className="text-editor">
               <textarea
@@ -142,6 +140,7 @@ export default function ItemCard({
               <span className="detail-value">{item.bearer}</span>
             </div>
           )}
+          {item.imageUrl && <RemoteImage src={item.imageUrl} alt={item.name} />}
           {isStrat && (
             <button className={`used-btn ${used ? "used-on" : ""}`} onClick={onToggleUsed}>
               {used ? "✓ Used this phase — tap to clear" : "Mark used this phase"}

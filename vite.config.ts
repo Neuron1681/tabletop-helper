@@ -39,6 +39,19 @@ export default defineConfig({
         // Cache the app shell only. Remote rule images are intentionally
         // NOT cached (NetworkOnly is the default for non-precached URLs).
         globPatterns: ["**/*.{js,css,html,png,svg,webmanifest}"],
+        // Reference images are not precached (small installs) but are cached
+        // on first view so previously seen images work offline at the table.
+        globIgnores: ["images/**"],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/images/"),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "bh-reference-images",
+              expiration: { maxEntries: 300 },
+            },
+          },
+        ],
         navigateFallback: "/index.html",
         // Take over immediately on update so deploys don't serve stale shells.
         clientsClaim: true,

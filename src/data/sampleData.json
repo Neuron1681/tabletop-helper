@@ -288,7 +288,7 @@
     "tag": "Epic Deed",
     "faction": "Adeptus Astartes",
     "detachment": "Ironstorm Spearhead",
-    "imageUrl": "",
+    "imageUrl": "/images/strat_ancientFury.png",
     "notes": "Command: one Walker gets +1 Move, Toughness, Leadership AND OC, plus +1 to ALL Hit rolls (shooting and melee), until your next Command phase.",
     "timing": "Start of your Command phase",
     "target": "One Adeptus Astartes Walker model from your army",
@@ -637,7 +637,7 @@
     "optional": false,
     "visibleInGame": true,
     "active": true,
-    "imageUrl": "",
+    "imageUrl": "/images/factions/adeptus-astartes/oath-of-moment.webp",
     "notes": "Command: select an enemy Oath target. Shooting/Fight: re-roll Hits against it; Codex Space Marines detachments also get +1 to Wound.",
     "timing": "Start of your Command phase; applies until your next Command phase.",
     "target": "One enemy unit from your opponent's army.",
@@ -864,5 +864,35 @@
       "Charge Phase",
       "Opponent's Turn"
     ]
+  },
+  {
+    "id": "sample-mission-reminder",
+    "section": "Mission",
+    "phase": "Command Phase",
+    "name": "Score Primary Objectives",
+    "cp": "",
+    "tag": "Mission",
+    "faction": "",
+    "detachment": "",
+    "imageUrl": "",
+    "notes": "Check your mission card each Command phase: count models in range of each objective (OC values matter, Battle-shocked units have OC 0) and score primary/secondaries at the required step.",
+    "timing": "Command phase",
+    "target": "Objective markers you control",
+    "favorite": false
+  },
+  {
+    "id": "sample-note",
+    "section": "Notes",
+    "phase": "",
+    "name": "Pre-game Checklist",
+    "cp": "",
+    "tag": "Note",
+    "faction": "",
+    "detachment": "",
+    "imageUrl": "",
+    "notes": "Before Round 1: declare enhancements and attached Leaders, set up Reserves/Deep Strike/Infiltrators, make Scout moves, and agree terrain and mission rules with your opponent.",
+    "timing": "Before the battle",
+    "target": "",
+    "favorite": false
   }
 ]
