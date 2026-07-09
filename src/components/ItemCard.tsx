@@ -12,9 +12,6 @@ interface Props {
   onToggleExpand: () => void;
   // Active/alive toggle (custom items and equipped enhancements)
   onToggleActive?: () => void;
-  // Custom-item-only actions
-  onEdit?: () => void;
-  onDelete?: () => void;
 }
 
 export default function ItemCard({
@@ -26,8 +23,6 @@ export default function ItemCard({
   onToggleUsed,
   onToggleExpand,
   onToggleActive,
-  onEdit,
-  onDelete,
 }: Props) {
   const isStrat = item.section === "Stratagems";
   const isEnh = isEnhancement(item);
@@ -98,17 +93,13 @@ export default function ItemCard({
               {used ? "✓ Used this phase — tap to clear" : "Mark used this phase"}
             </button>
           )}
-          {(item.custom || (isEnh && onToggleActive)) && (
+          {onToggleActive && (
             <div className="custom-actions">
-              {onToggleActive && (
-                <button className={inactive ? "del" : "act-on"} onClick={onToggleActive}>
-                  {isEnh
-                    ? inactive ? "☠ Bearer dead" : "● Bearer alive"
-                    : inactive ? "☠ Inactive / Dead" : "● Active / Alive"}
-                </button>
-              )}
-              {item.custom && <button onClick={onEdit}>✎ Edit</button>}
-              {item.custom && <button className="del" onClick={onDelete}>Delete</button>}
+              <button className={inactive ? "del" : "act-on"} onClick={onToggleActive}>
+                {isEnh
+                  ? inactive ? "☠ Bearer dead" : "● Bearer alive"
+                  : inactive ? "☠ Inactive / Dead" : "● Active / Alive"}
+              </button>
             </div>
           )}
         </div>

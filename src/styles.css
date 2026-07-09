@@ -460,3 +460,6 @@ select.form-input { appearance: none; }
 .setup-toggle.on-good { border-color: var(--good); color: var(--good); }
 .setup-toggle.on-bad { border-color: var(--bad); color: var(--bad); }
 .setup-toggle:disabled { opacity: 0.4; }
+
+/* Labeled top-bar button (e.g. Filters) */
+.icon-btn.label-btn { width: auto; padding: 0 14px; font-size: 0.9rem; font-weight: 600; }

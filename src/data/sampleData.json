@@ -9,7 +9,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Librarius Conclave",
     "imageUrl": "",
-    "notes": "Pin an enemy unit within 18\" of and visible to your Psyker: -2 Move and -2 to Charge rolls until your next turn; Telepathy adds a Battle-shock test at -1.",
+    "notes": "Command: pin an enemy within 18\" of and visible to your Psyker - it suffers -2 Move and -2 to Charge rolls until your next turn. Telepathy active: it also takes a Battle-shock test at -1.",
     "timing": "Your Command phase",
     "target": "One Adeptus Astartes Psyker unit from your army",
     "favorite": false,
@@ -35,7 +35,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Librarius Conclave",
     "imageUrl": "",
-    "notes": "Targeted unit worsens the AP of the incoming attacks by 1 until the attacking unit finishes its attacks.",
+    "notes": "Reactive: when your unit is picked as a target (opponent's Shooting or either Fight phase), worsen the attackers' AP by 1 for all attacks into you - AP-1 becomes AP0.",
     "timing": "Opponent's Shooting phase or the Fight phase, just after an enemy unit selects your unit as a target",
     "target": "One Adeptus Astartes unit that was selected as a target",
     "favorite": false
@@ -50,7 +50,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Librarius Conclave",
     "imageUrl": "",
-    "notes": "Attacks targeting your Infantry/Mounted unit near your Psykers suffer -1 to Hit this phase; Pyromancy makes the attackers' weapons Hazardous.",
+    "notes": "Reactive in the Fight phase: your Infantry/Mounted unit within 18\" of a Psyker imposes -1 to Hit on attacks against it; Pyromancy active: attackers' weapons also become [HAZARDOUS].",
     "timing": "Fight phase, just after an enemy unit selects your unit as a target",
     "target": "One Adeptus Astartes Infantry or Mounted unit within 18\" of friendly Psyker models",
     "favorite": false,
@@ -69,7 +69,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Librarius Conclave",
     "imageUrl": "",
-    "notes": "Infantry unit near a Psyker gets +1 Strength to melee weapons this phase (+2 with Biomancy active).",
+    "notes": "Before your Infantry unit (within 18\" of a Psyker) fights: +1 Strength to its melee weapons this phase - +2 instead if Biomancy is active.",
     "timing": "Fight phase, before the unit is selected to fight",
     "target": "One Adeptus Astartes Infantry unit within 18\" of friendly Psyker models, not yet selected to fight",
     "favorite": false,
@@ -89,7 +89,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Librarius Conclave",
     "imageUrl": "",
-    "notes": "Roll 6D6 vs an enemy within 18\" and visible to your unit's Psykers (no Lone Operatives): each 4+ deals 1 mortal wound; Telekinesis adds +1 to each roll.",
+    "notes": "Shooting: your Psyker unit picks an enemy within 18\" and visible (no Lone Operatives) - roll 6D6, each 4+ = 1 mortal wound; Telekinesis active: +1 to each die.",
     "timing": "Your Shooting phase",
     "target": "One Adeptus Astartes Psyker unit that is eligible to shoot",
     "favorite": false
@@ -105,7 +105,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Librarius Conclave",
     "imageUrl": "",
-    "notes": "Psyker unit's attacks gain Lethal Hits this phase, plus Ignores Cover if Divination is active.",
+    "notes": "Before your Psyker unit shoots: its attacks get [LETHAL HITS] (critical hits auto-wound); Divination active: also [IGNORES COVER].",
     "timing": "Your Shooting phase, before the unit shoots",
     "target": "One Adeptus Astartes Psyker unit not yet selected to shoot this phase",
     "favorite": false
@@ -129,7 +129,7 @@
       "Opponent's Turn"
     ],
     "imageUrl": "",
-    "notes": "Once per turn, when an enemy ends a move within 9\" of the bearer's unit, that unit may make a Normal move of up to D6\" (flat 6\" with Divination).",
+    "notes": "Reactive move, once per turn: when an enemy ends a move within 9\" of the bearer's unit, move the unit D6\" (flat 6\" with Divination) - dodge a charge or reposition. Psyker bearer, no Terminators.",
     "timing": "Once per turn, after an enemy unit ends a Normal/Advance/Fall Back move within 9\" (bearer: Psyker, not Terminator)",
     "target": "The bearer's unit",
     "favorite": false
@@ -153,7 +153,7 @@
       "Charge Phase"
     ],
     "imageUrl": "",
-    "notes": "Bearer's unit can declare a charge in a turn it Advanced (and also after Falling Back if Biomancy is active).",
+    "notes": "Bearer's unit can Advance and STILL charge (Biomancy active: also after Falling Back). Remember it in Movement, before you commit to the Advance roll.",
     "timing": "Your Charge phase (bearer must be a Psyker)",
     "target": "The bearer's unit",
     "favorite": false
@@ -176,7 +176,7 @@
       "Any Phase"
     ],
     "imageUrl": "",
-    "notes": "Enemies cannot Fire Overwatch the bearer's unit; with Telepathy active, it can't be shot from beyond 18\".",
+    "notes": "Bearer's unit cannot be Fire Overwatched; Telepathy active: enemies more than 18\" away can't target it with ranged attacks at all.",
     "timing": "Passive - always active (bearer must be a Psyker)",
     "target": "The bearer's unit",
     "favorite": false
@@ -199,7 +199,7 @@
       "Shooting Phase"
     ],
     "imageUrl": "",
-    "notes": "Bearer's unit's ranged weapons gain Anti-Monster 5+ and Anti-Vehicle 5+; Pyromancy adds Sustained Hits 1, Telekinesis adds 6\" Range.",
+    "notes": "Shooting: bearer's unit's ranged weapons get [ANTI-MONSTER 5+] and [ANTI-VEHICLE 5+] (5+ Wound rolls auto-wound those targets); Pyromancy adds [SUSTAINED HITS 1], Telekinesis adds +6\" Range.",
     "timing": "Your Shooting phase (bearer must be a Psyker)",
     "target": "Ranged weapons in the bearer's unit",
     "favorite": false
@@ -214,7 +214,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Ironstorm Spearhead",
     "imageUrl": "",
-    "notes": "Below-Starting-Strength unit ignores modifiers to its characteristics, rolls and tests (saves excluded) until end of turn.",
+    "notes": "Command: a unit below Starting Strength ignores ALL modifiers to its characteristics, rolls and tests (saves excluded) until end of turn - no -1 to Hit, no Move penalties.",
     "timing": "Your Command phase",
     "target": "One Adeptus Astartes unit below Starting Strength",
     "favorite": false,
@@ -238,7 +238,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Ironstorm Spearhead",
     "imageUrl": "",
-    "notes": "Targeted unit worsens the AP of the incoming attacks by 1 until the attacking unit finishes its attacks.",
+    "notes": "Reactive: when your unit is picked as a target (opponent's Shooting or either Fight phase), worsen the attackers' AP by 1 for all attacks into you - AP-1 becomes AP0.",
     "timing": "Opponent's Shooting phase or the Fight phase, just after an enemy unit selects your unit as a target",
     "target": "One Adeptus Astartes unit that was selected as a target",
     "favorite": false
@@ -258,7 +258,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Ironstorm Spearhead",
     "imageUrl": "",
-    "notes": "This phase, your unit's attacks vs below-Starting-Strength units gain Sustained Hits 1; Vehicle models also crit on unmodified 5+.",
+    "notes": "Before your unit shoots or fights: attacks vs below-Starting-Strength enemies get [SUSTAINED HITS 1]; your Vehicle models also score Critical Hits on 5+ against them.",
     "timing": "Your Shooting phase or the Fight phase, before the unit shoots/fights",
     "target": "One Adeptus Astartes unit that has not yet been selected to shoot or fight this phase",
     "favorite": false
@@ -274,7 +274,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Ironstorm Spearhead",
     "imageUrl": "",
-    "notes": "Destroyed vehicle's Deadly Demise inflicts mortal wounds automatically - skip the D6 roll.",
+    "notes": "When your Deadly Demise Vehicle is destroyed: skip the D6 - the mortal wounds trigger automatically. Position dying vehicles next to something valuable.",
     "timing": "Any phase, just after your Adeptus Astartes Vehicle with Deadly Demise is destroyed",
     "target": "That destroyed Vehicle model",
     "favorite": false
@@ -289,7 +289,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Ironstorm Spearhead",
     "imageUrl": "",
-    "notes": "Walker gets +1 Move, Toughness, Leadership and OC, and +1 to Hit rolls, until the start of your next Command phase.",
+    "notes": "Command: one Walker gets +1 Move, Toughness, Leadership AND OC, plus +1 to ALL Hit rolls (shooting and melee), until your next Command phase.",
     "timing": "Start of your Command phase",
     "target": "One Adeptus Astartes Walker model from your army",
     "favorite": false,
@@ -308,7 +308,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Ironstorm Spearhead",
     "imageUrl": "",
-    "notes": "Vehicle knocked below half-strength immediately shoots back, but may only target the attacking enemy unit.",
+    "notes": "Reactive: when enemy shooting knocks your Vehicle below half-strength, it immediately shoots back - but only at the unit that just attacked it.",
     "timing": "Opponent's Shooting phase, just after an enemy unit resolves its attacks",
     "target": "One Adeptus Astartes Vehicle unit reduced below half-strength by those attacks",
     "favorite": false,
@@ -337,7 +337,7 @@
       "Fight Phase"
     ],
     "imageUrl": "",
-    "notes": "In your Command phase, give one Vehicle within 6\" of the bearer Lethal Hits on all its weapons until your next Command phase.",
+    "notes": "Command: Techmarine gives one Vehicle within 6\" [LETHAL HITS] on ALL its weapons (critical hits auto-wound) until your next Command phase - applies to both its shooting and melee.",
     "timing": "Your Command phase (bearer must be a Techmarine)",
     "target": "One Adeptus Astartes Vehicle model within 6\" of the bearer",
     "favorite": false
@@ -360,7 +360,7 @@
       "Any Phase"
     ],
     "imageUrl": "",
-    "notes": "Bearer has the Feel No Pain 4+ ability.",
+    "notes": "Bearer has Feel No Pain 4+: roll a D6 per wound lost, ignore it on 4+ - works against everything, including mortal wounds.",
     "timing": "Passive - always active",
     "target": "The bearer",
     "favorite": false
@@ -383,7 +383,7 @@
       "Any Phase"
     ],
     "imageUrl": "",
-    "notes": "Once per battle round, when a friendly Vehicle within 6\" of the bearer fails a save, change that attack's Damage to 0.",
+    "notes": "Once per battle round, any phase: when a friendly Vehicle within 6\" of the Techmarine FAILS a save, change that attack's Damage to 0 - hold it for the melta/lascannon hit.",
     "timing": "Any phase, when the saving throw is failed (bearer must be a Techmarine); once per battle round",
     "target": "One friendly Adeptus Astartes Vehicle within 6\" of the bearer",
     "favorite": false
@@ -408,7 +408,7 @@
       "Shooting Phase"
     ],
     "imageUrl": "",
-    "notes": "In your Command phase, pick one Vehicle within 6\": it can shoot this turn even after Falling Back or Advancing.",
+    "notes": "Command: pick one Vehicle within 6\" of the Techmarine - this turn it may shoot even after Advancing or Falling Back. Choose BEFORE you move it.",
     "timing": "Your Command phase (bearer must be a Techmarine)",
     "target": "One Adeptus Astartes Vehicle within 6\" of the bearer",
     "favorite": false
@@ -428,7 +428,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Hammer of Avernii",
     "imageUrl": "",
-    "notes": "Targeted unit worsens the AP of the incoming attacks by 1 until the attacking unit finishes its attacks.",
+    "notes": "Reactive: when your unit is picked as a target (opponent's Shooting or either Fight phase), worsen the attackers' AP by 1 for all attacks into you - AP-1 becomes AP0.",
     "timing": "Opponent's Shooting phase or the Fight phase, just after an enemy unit selects your unit as a target",
     "target": "One Adeptus Astartes unit that was selected as a target",
     "favorite": false
@@ -448,7 +448,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Hammer of Avernii",
     "imageUrl": "",
-    "notes": "Veteran unit gets +1 to Hit this phase, and +1 to Wound as well if it is below Starting Strength.",
+    "notes": "Before your Dreadnought/Terminator/Veteran unit shoots or fights: +1 to Hit this phase; if the unit is below Starting Strength, +1 to Wound as well.",
     "timing": "Your Shooting phase or the Fight phase, before the unit shoots/fights",
     "target": "One Adeptus Astartes Dreadnought, Terminator, Bladeguard/Sternguard/Vanguard Veteran Squad unit not yet selected to shoot or fight this phase",
     "favorite": false
@@ -463,7 +463,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Hammer of Avernii",
     "imageUrl": "",
-    "notes": "Lock an objective you control: it stays yours even if you move away, until your opponent controls it at the end of a phase.",
+    "notes": "Movement: a Veteran unit within range of an objective you control LOCKS it - it stays yours after you leave, until your opponent controls it at the end of a phase.",
     "timing": "Your Movement phase",
     "target": "One Adeptus Astartes Dreadnought, Terminator, Bladeguard/Sternguard/Vanguard Veteran Squad unit within range of an objective marker you control",
     "favorite": false,
@@ -483,7 +483,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Hammer of Avernii",
     "imageUrl": "",
-    "notes": "Choose Sustained Hits 1 or Lethal Hits for the veteran unit's melee weapons until end of phase.",
+    "notes": "Before your Veteran unit fights: pick [SUSTAINED HITS 1] (extra hits on crits) or [LETHAL HITS] (crits auto-wound) for its melee weapons this phase.",
     "timing": "Your Fight phase, before the unit is selected to fight",
     "target": "One Adeptus Astartes Dreadnought, Terminator, Bladeguard/Sternguard/Vanguard Veteran Squad unit not yet selected to fight this phase",
     "favorite": false
@@ -503,7 +503,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Hammer of Avernii",
     "imageUrl": "",
-    "notes": "Charged veteran unit reduces the Damage of attacks allocated to its models by 1 until end of turn.",
+    "notes": "Reactive when charged: every attack allocated to your Terminator/Veteran unit has -1 Damage until end of turn - Damage 2 weapons become Damage 1.",
     "timing": "Opponent's Charge phase, just after an enemy unit ends a Charge move",
     "target": "One Terminator or Bladeguard/Sternguard/Vanguard Veteran Squad unit in Engagement Range of that enemy",
     "favorite": false
@@ -523,7 +523,7 @@
     "faction": "Adeptus Astartes",
     "detachment": "Hammer of Avernii",
     "imageUrl": "",
-    "notes": "Pull a Terminator unit (not in Engagement Range) off the battlefield into Strategic Reserves.",
+    "notes": "End of opponent's Fight phase: lift a disengaged Terminator unit into Strategic Reserves - bring it back from Reserves in a later Movement phase, anywhere legal.",
     "timing": "End of your opponent's Fight phase",
     "target": "One Adeptus Astartes Terminator unit not within Engagement Range of enemy units",
     "favorite": false
@@ -546,7 +546,7 @@
       "Fight Phase"
     ],
     "imageUrl": "",
-    "notes": "Bearer's melee weapons have +1 Attack; once per battle (start of any phase), the whole unit's melee weapons get +1 Attack for that phase.",
+    "notes": "Bearer's melee weapons always have +1 Attack. Once per battle (start of any phase): the WHOLE unit's melee weapons get +1 Attack for that phase - pop it before a decisive fight.",
     "timing": "Passive; once-per-battle boost at the start of any phase",
     "target": "Bearer (and unit when triggered)",
     "favorite": false
@@ -569,7 +569,7 @@
       "Any Phase"
     ],
     "imageUrl": "",
-    "notes": "Enemy units (not Monsters/Vehicles) within 6\" that fail a Battle-shock test lose a model; once per battle, D3 models instead.",
+    "notes": "Aura 6\": enemy units (not Monsters/Vehicles) that FAIL a Battle-shock test lose one model; once per battle, D3 models instead. Stack with Battle-shock pressure in your Command phase.",
     "timing": "Aura - whenever an enemy within 6\" fails a Battle-shock test",
     "target": "Enemy units within 6\" of the bearer",
     "favorite": false
@@ -592,7 +592,7 @@
       "Command Phase"
     ],
     "imageUrl": "",
-    "notes": "Bearer has +1 Objective Control; once per battle (start of any phase), the whole unit gets +1 OC for that phase.",
+    "notes": "Bearer always has +1 OC. Once per battle (start of any phase): every model in the unit gets +1 OC for that phase - time it for a contested objective count.",
     "timing": "Passive; once-per-battle boost at the start of any phase",
     "target": "Bearer (and unit when triggered)",
     "favorite": false
@@ -615,7 +615,7 @@
       "Command Phase"
     ],
     "imageUrl": "",
-    "notes": "Return one destroyed Bodyguard model to the bearer's unit during your Command phase.",
+    "notes": "Every one of your Command phases, while the Terminator bearer leads a unit: return 1 destroyed Bodyguard model to that unit. Don't skip it - it's free healing each round.",
     "timing": "Your Command phase, while the bearer (Terminator) is leading a unit",
     "target": "Bearer's unit",
     "favorite": false
@@ -638,7 +638,7 @@
     "visibleInGame": true,
     "active": true,
     "imageUrl": "",
-    "notes": "Command: select one enemy unit as your Oath target. Shooting/Fight: reroll Hit rolls against the Oath target.",
+    "notes": "Command: select an enemy Oath target. Shooting/Fight: re-roll Hits against it; Codex Space Marines detachments also get +1 to Wound.",
     "timing": "Start of your Command phase; applies until your next Command phase.",
     "target": "One enemy unit from your opponent's army.",
     "favorite": false
@@ -653,7 +653,7 @@
     "faction": "Core",
     "detachment": "Core",
     "imageUrl": "",
-    "notes": "Re-roll one roll, test or saving throw you just made (decide before fast-rolling any further dice).",
+    "notes": "Re-roll any ONE roll/test/save you just made (Advance, Charge, Hit, Wound, save, Desperate Escape, Hazardous). Decide immediately, before rolling any other dice.",
     "timing": "Any phase, just after making the roll, test or save",
     "target": "That roll, test or saving throw",
     "favorite": false,
@@ -669,7 +669,7 @@
     "faction": "Core",
     "detachment": "Core",
     "imageUrl": "",
-    "notes": "After an enemy unit fights, one of your engaged units that hasn't fought yet fights next.",
+    "notes": "Fight out of sequence: right after an enemy unit fights, one of your engaged, not-yet-fought units fights NEXT - swing before your key unit gets wiped.",
     "timing": "Fight phase, just after an enemy unit has fought",
     "target": "One unit in Engagement Range that has not already fought",
     "favorite": false,
@@ -688,7 +688,7 @@
     "faction": "Core",
     "detachment": "Core",
     "imageUrl": "",
-    "notes": "Your Character's melee attacks gain Precision for this fight.",
+    "notes": "Your Character's melee attacks get [PRECISION] this fight - put wounds straight onto an enemy Character even while it's attached to a unit.",
     "timing": "Fight phase, when a Character unit in Engagement Range is selected to fight",
     "target": "One Character model in your unit",
     "favorite": false,
@@ -707,7 +707,7 @@
     "faction": "Core",
     "detachment": "Core",
     "imageUrl": "",
-    "notes": "Auto-pass one Battle-shock test. Once per battle.",
+    "notes": "Auto-pass one Battle-shock test (keeps OC and abilities intact). Once per battle - save it for a turn where losing an objective would hurt.",
     "timing": "Battle-shock step of your Command phase, just before taking the test",
     "target": "One unit from your army",
     "favorite": false,
@@ -724,7 +724,7 @@
     "faction": "Core",
     "detachment": "Core",
     "imageUrl": "",
-    "notes": "Roll 6D6 against an enemy within 8\" and visible to your Grenades unit: each 4+ deals 1 mortal wound.",
+    "notes": "Shooting: one Grenades unit (didn't Advance/Fall Back, not engaged) - roll 6D6 vs an enemy within 8\" and visible; each 4+ = 1 mortal wound.",
     "timing": "Your Shooting phase",
     "target": "One Grenades unit (not Advanced/Fell Back, not in Engagement Range)",
     "favorite": false,
@@ -740,7 +740,7 @@
     "faction": "Core",
     "detachment": "Core",
     "imageUrl": "",
-    "notes": "Charging vehicle rams: roll D6s (based on its Toughness) vs an engaged enemy unit - each 5+ is 1 mortal wound, max 6.",
+    "notes": "Right after your Vehicle finishes a charge: pick an engaged enemy, roll D6s based on the Vehicle's Toughness - each 5+ = 1 mortal wound (max 6).",
     "timing": "Your Charge phase, just after your Vehicle ends a Charge move",
     "target": "That Vehicle unit",
     "favorite": false,
@@ -756,7 +756,7 @@
     "faction": "Core",
     "detachment": "Core",
     "imageUrl": "",
-    "notes": "Bring one Reserves unit onto the battlefield at the end of your opponent's Movement phase (normal arrival restrictions apply).",
+    "notes": "Deploy a Reserves unit at the END of your opponent's Movement phase - it arrives early and is fully ready in your own turn. Normal arrival restrictions still apply.",
     "timing": "End of your opponent's Movement phase",
     "target": "One unit from your army in Reserves",
     "favorite": false,
@@ -775,7 +775,7 @@
     "faction": "Core",
     "detachment": "Core",
     "imageUrl": "",
-    "notes": "Shoot at an enemy that moves or charges within 24\": only unmodified 6s hit. Once per turn; cannot target Titanic.",
+    "notes": "Enemy sets up or ends a move/Advance/Fall Back/charge within 24\": your unit shoots it, but ONLY unmodified 6s hit. Once per turn; can't target Titanic.",
     "timing": "Opponent's Movement or Charge phase, just after an enemy unit is set up or moves/charges",
     "target": "One unit within 24\" of that enemy that would be eligible to shoot",
     "favorite": false,
@@ -796,7 +796,7 @@
     "faction": "Core",
     "detachment": "Core",
     "imageUrl": "",
-    "notes": "Targeted Infantry unit gets a 6+ invulnerable save and the Benefit of Cover this phase.",
+    "notes": "When your Infantry is targeted by shooting: it gets a 6+ invulnerable save AND Benefit of Cover (+1 to armour saves vs ranged) until the phase ends.",
     "timing": "Opponent's Shooting phase, just after an enemy unit selects your unit as a target",
     "target": "One Infantry unit that was selected as a target",
     "favorite": false,
@@ -815,7 +815,7 @@
     "faction": "Core",
     "detachment": "Core",
     "imageUrl": "",
-    "notes": "Targeted Smoke unit gains the Benefit of Cover and Stealth this phase.",
+    "notes": "When your Smoke unit is targeted by shooting: it gets Benefit of Cover (+1 armour save) and Stealth (-1 to be Hit) until the phase ends.",
     "timing": "Opponent's Shooting phase, just after an enemy unit selects your unit as a target",
     "target": "One Smoke unit that was selected as a target",
     "favorite": false,
@@ -834,7 +834,7 @@
     "faction": "Core",
     "detachment": "Core",
     "imageUrl": "",
-    "notes": "Counter-charge an enemy that ends a charge within 6\" (your unit gets no Charge bonus; Vehicles only if Walker).",
+    "notes": "Enemy ends a charge within 6\": counter-charge into it (you may only target that unit). Your unit gets NO Charge bonus; Vehicles only if Walker.",
     "timing": "Opponent's Charge phase, just after an enemy unit ends a Charge move",
     "target": "One unit within 6\" of that enemy, eligible to charge",
     "favorite": false,
@@ -853,7 +853,7 @@
     "faction": "",
     "detachment": "",
     "imageUrl": "",
-    "notes": "Placeholder: score primary at the start/end of your Command phase depending on the mission. Check secondaries too.",
+    "notes": "Check your mission card each Command phase: count models in range of each objective (OC values matter, Battle-shocked units have OC 0) and score primary/secondaries at the required step.",
     "timing": "Command phase",
     "target": "Objective markers you control",
     "favorite": false
@@ -868,7 +868,7 @@
     "faction": "",
     "detachment": "",
     "imageUrl": "",
-    "notes": "Placeholder: declare enhancements, set up reserves, remember pre-battle moves/abilities before the first battle round.",
+    "notes": "Before Round 1: declare enhancements and attached Leaders, set up Reserves/Deep Strike/Infiltrators, make Scout moves, and agree terrain and mission rules with your opponent.",
     "timing": "Before the battle",
     "target": "",
     "favorite": false

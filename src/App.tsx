@@ -5,7 +5,6 @@ import { useLocalStorage } from "./hooks";
 import ItemCard from "./components/ItemCard";
 import Settings from "./components/Settings";
 import SetupPanel from "./components/SetupPanel";
-import CustomItemForm from "./components/CustomItemForm";
 import sampleData from "./data/sampleData.json";
 
 const SAMPLE = sampleData as Item[];
@@ -13,7 +12,7 @@ const SAMPLE = sampleData as Item[];
 // Informational version of the bundled catalog (shown in Settings). The
 // bundled data is never persisted, so it cannot go stale; bump this when
 // sampleData.json changes materially so you can tell what a device is running.
-const SAMPLE_DATA_VERSION = 4;
+const SAMPLE_DATA_VERSION = 5;
 
 // TEMP DEBUG: open the app with ?debug in the URL to log per-enhancement
 // filter decisions to the console. Remove when no longer needed.
@@ -37,8 +36,6 @@ export default function App() {
   const [dataVersion, setDataVersion] = useLocalStorage<number>("bh:dataVersion", 0);
   // Game state
   const [used, setUsed] = useLocalStorage<Record<string, boolean>>("bh:used", {});
-  const [cp, setCp] = useLocalStorage<number>("bh:cp", 0);
-  const [round, setRound] = useLocalStorage<number>("bh:round", 1);
   // UI state
   const [query, setQuery] = useState("");
   const [phase, setPhase] = useState<string>("");
@@ -47,8 +44,6 @@ export default function App() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [showSettings, setShowSettings] = useState(false);
   const [showSetup, setShowSetup] = useState(false);
-  const [showForm, setShowForm] = useState(false);
-  const [editItem, setEditItem] = useState<Item | null>(null);
 
   // Active base catalog: remote JSON if configured (cached for offline use),
   // otherwise the bundled sample data straight from the build.
@@ -234,10 +229,8 @@ export default function App() {
   }
 
   function resetGameState() {
-    if (confirm("Reset game state? Clears used-this-phase flags, CP and battle round. Your data, favorites and setup are kept.")) {
+    if (confirm("Reset game state? Clears used-this-phase flags. Your data, favorites and setup are kept.")) {
       setUsed({});
-      setCp(0);
-      setRound(1);
     }
   }
 
@@ -262,28 +255,12 @@ export default function App() {
     }
   }
 
-  function saveCustomItem(item: Item) {
-    const exists = customItems.some((c) => c.id === item.id);
-    setCustomItems(
-      exists ? customItems.map((c) => (c.id === item.id ? item : c)) : [...customItems, item]
-    );
-    setShowForm(false);
-    setEditItem(null);
-  }
-
   function toggleActive(it: Item) {
     setCustomItems(
       customItems.map((c) =>
         c.id === it.id ? { ...c, active: !(c.active ?? true) } : c
       )
     );
-  }
-
-  function deleteCustomItem(it: Item) {
-    if (confirm(`Delete custom reminder "${it.name}"?`)) {
-      setCustomItems(customItems.filter((c) => c.id !== it.id));
-      if (expandedId === it.id) setExpandedId(null);
-    }
   }
 
   function deleteAllCustom() {
@@ -296,26 +273,16 @@ export default function App() {
       <header className="topbar">
         <div className="brand">⚔️ Battle Helper</div>
         <div className="trackers">
-          <div className="tracker" aria-label="Command Points">
-            <button className="tr-btn" onClick={() => setCp(Math.max(0, cp - 1))} aria-label="CP minus">−</button>
-            <span className="tr-value">CP&nbsp;<b>{cp}</b></span>
-            <button className="tr-btn" onClick={() => setCp(cp + 1)} aria-label="CP plus">+</button>
-          </div>
-          <div className="tracker" aria-label="Battle round">
-            <button className="tr-btn" onClick={() => setRound(Math.max(1, round - 1))} aria-label="Round minus">−</button>
-            <span className="tr-value">R&nbsp;<b>{round}</b>/5</span>
-            <button className="tr-btn" onClick={() => setRound(Math.min(5, round + 1))} aria-label="Round plus">+</button>
-          </div>
           <button
-            className={`icon-btn ${showSetup ? "on-accent" : ""}`}
+            className={`icon-btn label-btn ${showSetup ? "on-accent" : ""}`}
             onClick={() => {
               setShowSetup(!showSetup);
               setShowSettings(false);
             }}
-            title="Army Setup"
-            aria-label="Army Setup"
+            title="Filters and army setup"
+            aria-label="Filters"
           >
-            ☰
+            Filters
           </button>
           <button className="icon-btn" onClick={resetGameState} title="Reset game state" aria-label="Reset game state">↺</button>
           <button
@@ -444,15 +411,6 @@ export default function App() {
                           ? () => toggleActive(it)
                           : undefined
                     }
-                    onEdit={
-                      it.custom
-                        ? () => {
-                            setEditItem(it);
-                            setShowForm(true);
-                          }
-                        : undefined
-                    }
-                    onDelete={it.custom ? () => deleteCustomItem(it) : undefined}
                   />
                 ))}
               </section>
@@ -462,29 +420,7 @@ export default function App() {
             </footer>
           </main>
 
-          <button
-            className="fab"
-            onClick={() => {
-              setEditItem(null);
-              setShowForm(true);
-            }}
-            aria-label="Create custom item"
-            title="Create custom item"
-          >
-            +
-          </button>
         </>
-      )}
-
-      {showForm && (
-        <CustomItemForm
-          initial={editItem}
-          onSave={saveCustomItem}
-          onCancel={() => {
-            setShowForm(false);
-            setEditItem(null);
-          }}
-        />
       )}
     </div>
   );
