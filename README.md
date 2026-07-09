@@ -1,0 +1,113 @@
+# Battle Helper
+
+A lightweight, mobile-first PWA for personal Warhammer 40,000 table reference: stratagems, enhancements, army/detachment rules, unit and mission reminders, and notes — organized phase-first so you can find what matters in the current phase fast.
+
+Ships with **placeholder sample data only**. No copyrighted Games Workshop rules text or assets are bundled. Add your own notes and remote image URLs for personal reference.
+
+## Features
+
+- Phase-first navigation with "Current Phase mode" (tap a phase → see that phase + Any Phase items)
+- Sticky search across name, phase, tag, faction, detachment, notes
+- Favorites (star) with favorites-only filter, saved on device
+- Prominent CP cost badges and timing reminders
+- "Used this phase" toggle per stratagem
+- CP tracker (+/−), battle round indicator (1–5), one-tap "Reset game state" (↺) that clears used flags and counters but keeps your data
+- Expandable cards that lazy-load a remote image (with loading/broken states — remote images are never bundled or cached)
+- Settings: load your own data from a remote JSON URL (saved in localStorage), reset to sample data
+- Dark mode by default, large touch targets, installable PWA (Android + iPad)
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open the printed URL (default http://localhost:5173) on your phone via your computer's LAN IP, or in a browser with mobile emulation.
+
+Production build + preview:
+
+```bash
+npm run build
+npm run preview
+```
+
+Note: the service worker is only active in the production build, not `npm run dev`.
+
+## Your data
+
+Edit `src/data/sampleData.json` (rebuild needed), or host a JSON file anywhere (GitHub Gist raw URL, Dropbox direct link, any static host with CORS) and load it via **Settings → Load data from URL**. Entry format:
+
+```json
+{
+  "id": "rapid-ingress",
+  "section": "Stratagems",
+  "phase": "Movement Phase",
+  "name": "Rapid Ingress",
+  "cp": "1CP",
+  "tag": "Core Stratagem",
+  "faction": "Core",
+  "detachment": "",
+  "imageUrl": "https://example.com/image.png",
+  "notes": "Use at end of opponent's Movement phase.",
+  "timing": "End of opponent's Movement phase",
+  "target": "One unit in Strategic Reserves",
+  "favorite": false,
+  "oncePerPhase": true,
+  "oncePerBattle": false
+}
+```
+
+- `section`: one of `Stratagems`, `Enhancements`, `Army Rules`, `Detachment Rules`, `Unit Reminders`, `Mission`, `Notes`
+- `phase`: one of `Command Phase`, `Movement Phase`, `Shooting Phase`, `Charge Phase`, `Fight Phase`, `Any Phase`, `Opponent's Turn` (or empty)
+- Tip: give always-on rules (army rules, detachment rules, enhancements) the phase `Any Phase` so they show up in Current Phase mode.
+- Only `id`, `name`, `section` are required; everything else is optional.
+
+## Deploy to Vercel
+
+1. Push the project to a GitHub repo.
+2. Go to [vercel.com](https://vercel.com) → **Add New → Project** → import the repo.
+3. Vercel auto-detects Vite. Defaults are correct (build: `npm run build`, output: `dist`). Click **Deploy**.
+4. Done — the included `vercel.json` handles SPA routing.
+
+CLI alternative: `npm i -g vercel && vercel` from the project folder.
+
+The app must be served over HTTPS for PWA install (Vercel does this automatically).
+
+## Add to Android home screen
+
+1. Open the deployed URL in **Chrome**.
+2. Tap the **⋮** menu → **Add to Home screen** (or accept the "Install app" prompt).
+3. Tap **Install**. It launches fullscreen with the Battle Helper icon.
+
+## Add to iPad home screen
+
+1. Open the deployed URL in **Safari** (must be Safari).
+2. Tap the **Share** button (square with arrow).
+3. Tap **Add to Home Screen** → **Add**.
+4. Launch from the home screen icon — it runs standalone and works offline for the app shell.
+
+## Project structure
+
+```
+battle-helper/
+├── index.html                 # PWA meta tags, apple-touch-icon
+├── vite.config.ts             # Vite + PWA manifest/service worker config
+├── vercel.json                # SPA rewrite for Vercel
+├── public/icons/              # App icons (generated placeholders)
+└── src/
+    ├── main.tsx
+    ├── App.tsx                # State, filtering, phase grouping, trackers
+    ├── types.ts               # Item schema, phases, sections
+    ├── hooks.ts               # useLocalStorage
+    ├── styles.css             # Dark theme, mobile-first
+    ├── data/sampleData.json   # Editable placeholder data
+    └── components/
+        ├── ItemCard.tsx       # Card + expanded detail view
+        ├── RemoteImage.tsx    # Lazy remote image w/ loading & error states
+        └── Settings.tsx       # Remote JSON URL, reset to sample
+```
+
+## localStorage keys
+
+`bh:data` (current dataset), `bh:dataUrl` (saved remote URL), `bh:favs` (favorites), `bh:used` (used-this-phase flags), `bh:cp`, `bh:round`. "Reset game state" clears only the last three.
