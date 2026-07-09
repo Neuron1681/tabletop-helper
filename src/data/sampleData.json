@@ -644,6 +644,28 @@
     "favorite": false
   },
   {
+    "id": "martial-katah",
+    "section": "Army Rules",
+    "itemType": "armyRule",
+    "name": "Martial Ka'tah",
+    "cp": "",
+    "tag": "Faction Rule",
+    "faction": "Adeptus Custodes",
+    "detachment": "Core",
+    "phases": [
+      "Fight Phase",
+      "Opponent's Turn"
+    ],
+    "optional": false,
+    "visibleInGame": true,
+    "active": true,
+    "imageUrl": "",
+    "notes": "Every time your unit is selected to fight, pick a stance for that fight: DACATARAI - melee weapons get [SUSTAINED HITS 1] (extra hits on critical hits; best into hordes). RENDAX - melee weapons get [LETHAL HITS] (critical hits auto-wound; best into Monsters/Vehicles). The stance ends when the unit finishes its attacks - choose fresh for each unit, each fight, including your opponent's Fight phase.",
+    "timing": "Each time a unit with this ability is selected to fight, before it makes attacks",
+    "target": "The unit selected to fight",
+    "favorite": false
+  },
+  {
     "id": "command-re-roll",
     "section": "Stratagems",
     "itemType": "stratagem",
