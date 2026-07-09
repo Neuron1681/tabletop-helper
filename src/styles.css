@@ -463,3 +463,8 @@ select.form-input { appearance: none; }
 
 /* Labeled top-bar button (e.g. Filters) */
 .icon-btn.label-btn { width: auto; padding: 0 14px; font-size: 0.9rem; font-weight: 600; }
+
+/* Text override editor */
+.text-editor { margin-bottom: 10px; }
+.text-editor .form-textarea { min-height: 110px; }
+.chip-edited { color: var(--accent); border-color: var(--accent); }

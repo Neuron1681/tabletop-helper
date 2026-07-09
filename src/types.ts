@@ -39,6 +39,8 @@ export interface Item {
   points?: number;
   /** Semantic type; string-friendly so remote JSON stays compatible. */
   itemType?: ItemType | string;
+  /** User-edited display text (stored separately; original notes never mutated). */
+  overloadedText?: string;
 }
 
 /** Per-item setup state stored separately so remote JSON reloads never wipe it. */
@@ -77,6 +79,14 @@ export const PHASE_SHORT: Record<string, string> = {
   "Any Phase": "Any",
   "Opponent's Turn": "Opponent",
 };
+
+/**
+ * The text shown for an item: prefers the user's override (`overloadedText`)
+ * and falls back to the original source notes, which are never mutated.
+ */
+export function displayText(it: Item): string {
+  return it.overloadedText ?? it.notes ?? "";
+}
 
 /** All phases an item belongs to, supporting both `phase` and `phases`. */
 export function itemPhases(it: Item): string[] {

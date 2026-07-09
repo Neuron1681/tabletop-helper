@@ -1,5 +1,6 @@
+import { useState } from "react";
 import type { Item } from "../types";
-import { PHASE_SHORT, itemPhases, isEnhancement } from "../types";
+import { PHASE_SHORT, displayText, isEnhancement, itemPhases } from "../types";
 import RemoteImage from "./RemoteImage";
 
 interface Props {
@@ -12,6 +13,9 @@ interface Props {
   onToggleExpand: () => void;
   // Active/alive toggle (custom items and equipped enhancements)
   onToggleActive?: () => void;
+  // Text override editing (stored separately as overloadedText)
+  onSaveText?: (text: string) => void;
+  onResetText?: () => void;
 }
 
 export default function ItemCard({
@@ -23,10 +27,22 @@ export default function ItemCard({
   onToggleUsed,
   onToggleExpand,
   onToggleActive,
+  onSaveText,
+  onResetText,
 }: Props) {
   const isStrat = item.section === "Stratagems";
   const isEnh = isEnhancement(item);
   const inactive = item.active === false;
+  const text = displayText(item);
+  const hasOverride = item.overloadedText !== undefined;
+
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState("");
+
+  function openEditor() {
+    setDraft(text); // editor opens with the currently displayed text
+    setEditing(true);
+  }
 
   return (
     <div className={`card ${used ? "card-used" : ""} ${inactive ? "card-inactive" : ""}`}>
@@ -50,11 +66,12 @@ export default function ItemCard({
             )}
             {item.bearer && <span className="chip">{item.bearer}</span>}
             {item.custom && <span className="chip">Custom</span>}
+            {hasOverride && <span className="chip chip-edited">edited</span>}
             {inactive && (
               <span className="chip chip-inactive">{isEnh ? "Bearer dead" : "Inactive"}</span>
             )}
           </div>
-          {!expanded && item.notes && <div className="card-note">{item.notes}</div>}
+          {!expanded && text && <div className="card-note">{text}</div>}
         </div>
       </button>
 
@@ -69,7 +86,44 @@ export default function ItemCard({
       {expanded && (
         <div className="card-detail">
           {item.imageUrl && <RemoteImage src={item.imageUrl} alt={item.name} />}
-          {item.notes && <p className="detail-notes">{item.notes}</p>}
+
+          {editing ? (
+            <div className="text-editor">
+              <textarea
+                className="form-input form-textarea"
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                aria-label="Edit display text"
+              />
+              <div className="custom-actions">
+                <button
+                  className="act-on"
+                  onClick={() => {
+                    onSaveText?.(draft);
+                    setEditing(false);
+                  }}
+                >
+                  Save
+                </button>
+                {hasOverride && (
+                  <button
+                    className="del"
+                    onClick={() => {
+                      onResetText?.();
+                      setEditing(false);
+                    }}
+                    title="Restore the original text"
+                  >
+                    Reset
+                  </button>
+                )}
+                <button onClick={() => setEditing(false)}>Cancel</button>
+              </div>
+            </div>
+          ) : (
+            text && <p className="detail-notes">{text}</p>
+          )}
+
           {item.timing && (
             <div className="detail-row">
               <span className="detail-label">⏱ When</span>
@@ -93,13 +147,23 @@ export default function ItemCard({
               {used ? "✓ Used this phase — tap to clear" : "Mark used this phase"}
             </button>
           )}
-          {onToggleActive && (
+          {(onToggleActive || (onSaveText && !editing)) && (
             <div className="custom-actions">
-              <button className={inactive ? "del" : "act-on"} onClick={onToggleActive}>
-                {isEnh
-                  ? inactive ? "☠ Bearer dead" : "● Bearer alive"
-                  : inactive ? "☠ Inactive / Dead" : "● Active / Alive"}
-              </button>
+              {onToggleActive && (
+                <button className={inactive ? "del" : "act-on"} onClick={onToggleActive}>
+                  {isEnh
+                    ? inactive ? "☠ Bearer dead" : "● Bearer alive"
+                    : inactive ? "☠ Inactive / Dead" : "● Active / Alive"}
+                </button>
+              )}
+              {onSaveText && !editing && (
+                <button onClick={openEditor}>✎ Edit</button>
+              )}
+              {onResetText && !editing && hasOverride && (
+                <button className="del" onClick={onResetText} title="Restore the original text">
+                  Reset
+                </button>
+              )}
             </div>
           )}
         </div>

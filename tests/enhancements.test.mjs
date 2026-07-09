@@ -135,3 +135,41 @@ if (failures > 0) {
   process.exit(1);
 }
 console.log("All stratagem selection/ordering tests passed.");
+
+// ---------- Text override (overloadedText) ----------
+const { displayText } = mod;
+const src = data.find((d) => d.id === "oath-of-moment");
+const originalNotes = src.notes;
+
+// Replicate the app's overlay merge (App.tsx allItems)
+const applyOverride = (raw, overrides) =>
+  overrides[raw.id] !== undefined ? { ...raw, overloadedText: overrides[raw.id] } : raw;
+
+// edit opens with current displayed text (no override yet -> original notes)
+check("override: editor prefill equals original notes", [displayText(applyOverride(src, {}))], [originalNotes]);
+
+// save creates overloadedText; display prefers it
+let ov = { "oath-of-moment": "My shorthand oath note" };
+let merged = applyOverride(src, ov);
+check("override: display prefers overloadedText", [displayText(merged)], ["My shorthand oath note"]);
+check("override: overloadedText stored separately", [merged.overloadedText], ["My shorthand oath note"]);
+
+// save again updates it
+ov = { "oath-of-moment": "v2 note" };
+check("override: save updates value", [displayText(applyOverride(src, ov))], ["v2 note"]);
+
+// reset removes overloadedText -> falls back to original immediately
+ov = {};
+merged = applyOverride(src, ov);
+check("override: reset restores original text", [displayText(merged)], [originalNotes]);
+check("override: no overloadedText after reset", [merged.overloadedText], [undefined]);
+
+// original source object is never mutated by the overlay
+applyOverride(src, { "oath-of-moment": "should not leak" });
+check("override: source notes never mutated", [src.notes, src.overloadedText], [originalNotes, undefined]);
+
+if (failures > 0) {
+  console.error(`\n${failures} override test(s) failed`);
+  process.exit(1);
+}
+console.log("All text override tests passed.");

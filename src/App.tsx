@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { EnhancementState, Item } from "./types";
-import { PHASES, PHASE_SHORT, SECTIONS, displayRank, isEnhancement, isEnhancementAvailable, isValidItem, itemPhases, matchesSelection } from "./types";
+import { PHASES, PHASE_SHORT, SECTIONS, displayRank, displayText, isEnhancement, isEnhancementAvailable, isValidItem, itemPhases, matchesSelection } from "./types";
 import { useLocalStorage } from "./hooks";
 import ItemCard from "./components/ItemCard";
 import Settings from "./components/Settings";
@@ -33,6 +33,8 @@ export default function App() {
   // Enhancement setup state (equipped / bearer / alive), stored separately by
   // item id so loading remote JSON never wipes these choices.
   const [enhState, setEnhState] = useLocalStorage<Record<string, EnhancementState>>("bh:enhState", {});
+  // User text overrides, keyed by item id. Originals are never mutated.
+  const [overrides, setOverrides] = useLocalStorage<Record<string, string>>("bh:overrides", {});
   const [dataVersion, setDataVersion] = useLocalStorage<number>("bh:dataVersion", 0);
   // Game state
   const [used, setUsed] = useLocalStorage<Record<string, boolean>>("bh:used", {});
@@ -62,7 +64,10 @@ export default function App() {
   // Enhancements default to NOT equipped (visibleInGame false) unless custom.
   const allItems = useMemo(() => {
     const base = [...baseItems, ...customItems];
-    return base.map((it) => {
+    return base.map((raw) => {
+      // Text override overlay: display text prefers overloadedText; the
+      // original notes stay untouched in the source data.
+      const it = overrides[raw.id] !== undefined ? { ...raw, overloadedText: overrides[raw.id] } : raw;
       if (!isEnhancement(it)) return it;
       const s: EnhancementState = it.custom ? {} : (enhState[it.id] ?? {});
       return {
@@ -72,7 +77,7 @@ export default function App() {
         active: s.alive ?? it.active ?? true,
       };
     });
-  }, [baseItems, customItems, enhState]);
+  }, [baseItems, customItems, enhState, overrides]);
 
   // Enhancements available under the current faction/detachment selection
   // (drives the Setup list; the game view applies the same helper below).
@@ -158,7 +163,7 @@ export default function App() {
         if (!relevant) return false;
       }
       if (q) {
-        const hay = [it.name, it.tag, it.faction, it.detachment, it.notes, it.bearer, ...itemPhases(it)]
+        const hay = [it.name, it.tag, it.faction, it.detachment, displayText(it), it.bearer, ...itemPhases(it)]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
@@ -406,6 +411,12 @@ export default function App() {
                           ? () => toggleActive(it)
                           : undefined
                     }
+                    onSaveText={(text) => setOverrides({ ...overrides, [it.id]: text })}
+                    onResetText={() => {
+                      const next = { ...overrides };
+                      delete next[it.id];
+                      setOverrides(next);
+                    }}
                   />
                 ))}
               </section>
