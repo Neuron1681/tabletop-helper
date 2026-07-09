@@ -23,15 +23,19 @@ export default function Settings({
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
-  async function load() {
-    if (!url.trim()) return;
+  async function load(target: string) {
+    if (!target.trim()) return;
     setBusy(true);
     setMsg(null);
     try {
-      await onLoadUrl(url.trim());
-      setMsg({ ok: true, text: "Data loaded and saved. Custom reminders were kept." });
+      await onLoadUrl(target.trim());
+      setMsg({ ok: true, text: "Data loaded and saved. Custom reminders and setup were kept." });
     } catch (e) {
-      setMsg({ ok: false, text: e instanceof Error ? e.message : "Failed to load data." });
+      // On failure the previous working data is kept untouched.
+      setMsg({
+        ok: false,
+        text: `${e instanceof Error ? e.message : "Failed to load data."} — keeping previous data.`,
+      });
     } finally {
       setBusy(false);
     }
@@ -47,8 +51,9 @@ export default function Settings({
       <section>
         <h3>Remote data source</h3>
         <p className="hint">
-          Paste a URL to a JSON file with your personal reference data. It will replace the
-          current data (your custom reminders are kept) and the URL is saved on this device.
+          Paste a URL to a JSON file with your personal reference data. It replaces the
+          bundled catalog (your custom reminders and setup are kept) and the URL is saved
+          on this device.
         </p>
         <input
           className="url-input"
@@ -58,9 +63,19 @@ export default function Settings({
           value={url}
           onChange={(e) => setUrl(e.target.value)}
         />
-        <button className="primary-btn" onClick={load} disabled={busy || !url.trim()}>
+        <button className="primary-btn" onClick={() => load(url)} disabled={busy || !url.trim()}>
           {busy ? "Loading…" : "Load data from URL"}
         </button>
+        {dataUrl && (
+          <button
+            className="primary-btn"
+            style={{ marginTop: 8 }}
+            onClick={() => load(dataUrl)}
+            disabled={busy}
+          >
+            {busy ? "Loading…" : "Reload remote JSON now"}
+          </button>
+        )}
         {msg && <p className={msg.ok ? "msg-ok" : "msg-err"}>{msg.text}</p>}
       </section>
 
@@ -72,10 +87,10 @@ export default function Settings({
         <button
           className="danger-btn"
           onClick={() => {
-            if (confirm("Replace current data with the built-in sample data? Custom reminders are kept.")) {
+            if (confirm("Switch back to the bundled sample data? Custom reminders and setup are kept.")) {
               onResetToSample();
               setUrl("");
-              setMsg({ ok: true, text: "Sample data restored." });
+              setMsg({ ok: true, text: "Using bundled sample data." });
             }
           }}
         >

@@ -128,4 +128,6 @@ battle-helper/
 
 ## localStorage keys
 
-`bh:data` (current dataset), `bh:dataUrl` (saved remote URL), `bh:favs` (favorites), `bh:used` (used-this-phase flags), `bh:cp`, `bh:round`. "Reset game state" clears only the last three.
+Base catalog vs user overlays: the bundled sample data is **never persisted** — it always comes fresh from the build, so editing `sampleData.json` and rebuilding takes effect immediately. Only remote JSON catalogs are cached.
+
+`bh:data` (cached remote catalog only), `bh:dataUrl` (saved remote URL), `bh:dataVersion` (bundled data version stamp), `bh:favs` (favorites), `bh:custom` (custom reminders), `bh:enhState` (equipped/bearer/alive per enhancement), `bh:detachments` (enabled detachments), `bh:used` / `bh:cp` / `bh:round` (game state). "Reset game state" clears only the game state; Settings → Developer/Troubleshooting has finer-grained clearing tools, including "Clear everything and reload".

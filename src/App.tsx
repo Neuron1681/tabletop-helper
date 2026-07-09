@@ -10,9 +10,10 @@ import sampleData from "./data/sampleData.json";
 
 const SAMPLE = sampleData as Item[];
 
-// Bump when sampleData.json changes so devices with old data in localStorage
-// pick up the new entries automatically (unless a remote JSON URL is in use).
-const SAMPLE_DATA_VERSION = 3;
+// Informational version of the bundled catalog (shown in Settings). The
+// bundled data is never persisted, so it cannot go stale; bump this when
+// sampleData.json changes materially so you can tell what a device is running.
+const SAMPLE_DATA_VERSION = 4;
 
 // TEMP DEBUG: open the app with ?debug in the URL to log per-enhancement
 // filter decisions to the console. Remove when no longer needed.
@@ -21,16 +22,19 @@ const DEBUG_FILTERS =
 
 export default function App() {
   // Persisted data + settings
-  const [items, setItems] = useLocalStorage<Item[]>("bh:data", SAMPLE);
+  // Base catalog: bh:data caches REMOTE JSON only. Bundled sample data always
+  // comes fresh from the build, so it can never go stale in localStorage.
+  const [remoteItems, setRemoteItems] = useLocalStorage<Item[] | null>("bh:data", null);
   const [customItems, setCustomItems] = useLocalStorage<Item[]>("bh:custom", []);
   const [dataUrl, setDataUrl] = useLocalStorage<string>("bh:dataUrl", "");
   const [favs, setFavs] = useLocalStorage<Record<string, boolean>>("bh:favs", {});
   const [dets, setDets] = useLocalStorage<string[]>("bh:detachments", []);
+  const [faction, setFaction] = useLocalStorage<string>("bh:faction", "");
   const [hideInactive, setHideInactive] = useLocalStorage<boolean>("bh:hideInactive", false);
   // Enhancement setup state (equipped / bearer / alive), stored separately by
   // item id so loading remote JSON never wipes these choices.
   const [enhState, setEnhState] = useLocalStorage<Record<string, EnhancementState>>("bh:enhState", {});
-  const [sampleVersion, setSampleVersion] = useLocalStorage<number>("bh:sampleVersion", 0);
+  const [dataVersion, setDataVersion] = useLocalStorage<number>("bh:dataVersion", 0);
   // Game state
   const [used, setUsed] = useLocalStorage<Record<string, boolean>>("bh:used", {});
   const [cp, setCp] = useLocalStorage<number>("bh:cp", 0);
@@ -46,13 +50,14 @@ export default function App() {
   const [showForm, setShowForm] = useState(false);
   const [editItem, setEditItem] = useState<Item | null>(null);
 
-  // Auto-refresh bundled sample data when it changes between builds. Favorites,
-  // custom reminders and enhancement setup are keyed by id and are preserved.
+  // Active base catalog: remote JSON if configured (cached for offline use),
+  // otherwise the bundled sample data straight from the build.
+  const baseItems = dataUrl && remoteItems ? remoteItems : SAMPLE;
+
+  // Version stamp is bookkeeping only (shown in Settings); the bundled catalog
+  // is never persisted, so no stale-data migration is needed anymore.
   useEffect(() => {
-    if (!dataUrl && sampleVersion !== SAMPLE_DATA_VERSION) {
-      setItems(SAMPLE);
-      setSampleVersion(SAMPLE_DATA_VERSION);
-    }
+    if (dataVersion !== SAMPLE_DATA_VERSION) setDataVersion(SAMPLE_DATA_VERSION);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -61,7 +66,7 @@ export default function App() {
   // Base + custom items, with enhancement setup state merged in.
   // Enhancements default to NOT equipped (visibleInGame false) unless custom.
   const allItems = useMemo(() => {
-    const base = [...items, ...customItems];
+    const base = [...baseItems, ...customItems];
     return base.map((it) => {
       if (!isEnhancement(it)) return it;
       const s: EnhancementState = it.custom ? {} : (enhState[it.id] ?? {});
@@ -72,19 +77,44 @@ export default function App() {
         active: s.alive ?? it.active ?? true,
       };
     });
-  }, [items, customItems, enhState]);
+  }, [baseItems, customItems, enhState]);
 
   const enhancements = useMemo(() => allItems.filter(isEnhancement), [allItems]);
 
-  // All detachments present in the loaded data (plus "Core" if any Core-faction items exist).
-  const detachmentOptions = useMemo(() => {
+  // Factions present in the data ("Core" is faction-agnostic, not a faction).
+  const factionOptions = useMemo(() => {
     const set = new Set<string>();
     for (const it of allItems) {
-      if (it.detachment) set.add(it.detachment);
-      else if (it.faction === "Core") set.add("Core");
+      if (it.faction && it.faction !== "Core") set.add(it.faction);
     }
     return [...set].sort();
   }, [allItems]);
+
+  // Detachments present in the data, scoped to the selected faction. "Core"
+  // and faction-agnostic detachments are always available.
+  const detachmentOptions = useMemo(() => {
+    const map = new Map<string, Set<string>>();
+    for (const it of allItems) {
+      const d = it.detachment || (it.faction === "Core" ? "Core" : "");
+      if (!d) continue;
+      if (!map.has(d)) map.set(d, new Set());
+      if (it.faction) map.get(d)!.add(it.faction);
+    }
+    return [...map.entries()]
+      .filter(
+        ([d, fs]) =>
+          !faction || d === "Core" || fs.has("Core") || fs.size === 0 || fs.has(faction)
+      )
+      .map(([d]) => d)
+      .sort();
+  }, [allItems, faction]);
+
+  // If the faction changes, deselect detachments that are no longer valid.
+  useEffect(() => {
+    const pruned = dets.filter((d) => detachmentOptions.includes(d));
+    if (pruned.length !== dets.length) setDets(pruned);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detachmentOptions]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -107,6 +137,19 @@ export default function App() {
       }
       // Enhancements only appear in the game view once equipped in Setup.
       if (isEnhancement(it) && it.visibleInGame !== true) return false;
+      // Faction rules: army rules that belong to a faction are only granted
+      // while that faction is selected in Army Setup (e.g. Oath of Moment).
+      const itemFaction = it.faction ?? "";
+      const isFactionBound = itemFaction !== "" && itemFaction !== "Core";
+      if (
+        (it.itemType === "armyRule" || it.section === "Army Rules") &&
+        isFactionBound &&
+        itemFaction !== faction
+      ) {
+        return false;
+      }
+      // When a faction is selected, hide items from other factions entirely.
+      if (faction && isFactionBound && itemFaction !== faction) return false;
       if (favOnly && !isFav(it)) return false;
       if (hideInactive && it.custom && it.active === false) return false;
       if (section && it.section !== section) return false;
@@ -142,7 +185,7 @@ export default function App() {
     }
     return result;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allItems, query, phase, section, favOnly, favs, dets, hideInactive]);
+  }, [allItems, query, phase, section, favOnly, favs, dets, hideInactive, faction]);
 
   // Group results by phase, in game order. Multi-phase items appear in each
   // of their phase groups; unphased items go last under "General".
@@ -177,15 +220,14 @@ export default function App() {
     if (!Array.isArray(data)) throw new Error("JSON must be an array of entries");
     const valid = data.filter(isValidItem);
     if (valid.length === 0) throw new Error("No valid entries found (need id, name, section)");
-    setItems(valid);
+    setRemoteItems(valid);
     setDataUrl(url);
     setExpandedId(null);
   }
 
   function resetToSample() {
-    setItems(SAMPLE);
+    setRemoteItems(null);
     setDataUrl("");
-    setSampleVersion(SAMPLE_DATA_VERSION);
     setExpandedId(null);
     // Note: enhancement setup (equipped/bearer/alive) and custom reminders
     // are intentionally preserved; they are keyed by item id.
@@ -248,6 +290,7 @@ export default function App() {
     setCustomItems([]);
   }
 
+
   return (
     <div className="app">
       <header className="topbar">
@@ -269,10 +312,10 @@ export default function App() {
               setShowSetup(!showSetup);
               setShowSettings(false);
             }}
-            title="Setup (enhancements)"
-            aria-label="Setup"
+            title="Army Setup"
+            aria-label="Army Setup"
           >
-            ⚑
+            ☰
           </button>
           <button className="icon-btn" onClick={resetGameState} title="Reset game state" aria-label="Reset game state">↺</button>
           <button
@@ -292,7 +335,7 @@ export default function App() {
       {showSettings ? (
         <Settings
           dataUrl={dataUrl}
-          itemCount={items.length}
+          itemCount={baseItems.length}
           customCount={customItems.length}
           onLoadUrl={loadFromUrl}
           onResetToSample={resetToSample}
@@ -302,7 +345,17 @@ export default function App() {
       ) : showSetup ? (
         <SetupPanel
           enhancements={enhancements}
+          reminders={customItems.filter((c) => !isEnhancement(c))}
+          factionOptions={factionOptions}
+          faction={faction}
+          onSelectFaction={setFaction}
+          detachmentOptions={detachmentOptions}
+          dets={dets}
+          onToggleDetachment={(d) =>
+            setDets(dets.includes(d) ? dets.filter((x) => x !== d) : [...dets, d])
+          }
           onPatch={patchEnhancement}
+          onToggleReminder={toggleActive}
           onClose={() => setShowSetup(false)}
         />
       ) : (
@@ -361,29 +414,6 @@ export default function App() {
                 </button>
               )}
             </div>
-
-            {detachmentOptions.length > 0 && (
-              <div className="chip-row chip-row-sections" aria-label="Detachment filter">
-                <button
-                  className={`sec-chip det-chip ${dets.length === 0 ? "on" : ""}`}
-                  onClick={() => setDets([])}
-                >
-                  All detachments
-                </button>
-                {detachmentOptions.map((d) => (
-                  <button
-                    key={d}
-                    className={`sec-chip det-chip ${dets.includes(d) ? "on" : ""}`}
-                    onClick={() =>
-                      setDets(dets.includes(d) ? dets.filter((x) => x !== d) : [...dets, d])
-                    }
-                    aria-pressed={dets.includes(d)}
-                  >
-                    {d}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
 
           <main className="list">
