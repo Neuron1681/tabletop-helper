@@ -66,3 +66,72 @@ if (failures > 0) {
   process.exit(1);
 }
 console.log("\nAll enhancement availability tests passed.");
+
+// ---------- Stratagem selection + ordering ----------
+const { matchesSelection, displayRank, itemPhases } = mod;
+const strats = data.filter((d) => d.section === "Stratagems");
+const visibleStrats = (faction, dets) =>
+  strats.filter((it) => matchesSelection(it, faction, dets)).map((it) => it.id).sort();
+
+const coreStrats = strats.filter((s) => s.detachment === "Core").map((s) => s.id);
+const libStrats = strats.filter((s) => s.detachment === "Librarius Conclave").map((s) => s.id);
+const ironStrats = strats.filter((s) => s.detachment === "Ironstorm Spearhead").map((s) => s.id);
+const avStrats = strats.filter((s) => s.detachment === "Hammer of Avernii").map((s) => s.id);
+
+// No detachment selected -> all faction-valid detachment stratagems + core
+check(
+  "strats: AA faction, no dets -> all AA detachment strats + core",
+  visibleStrats("Adeptus Astartes", []),
+  [...coreStrats, ...libStrats, ...ironStrats, ...avStrats].sort()
+);
+// Detachment selected -> only its strats + core (never unselected detachments)
+check(
+  "strats: dets=[Librarius] -> Librarius + core only",
+  visibleStrats("Adeptus Astartes", ["Librarius Conclave"]),
+  [...coreStrats, ...libStrats].sort()
+);
+// Multiple detachments -> union + core
+check(
+  "strats: dets=[Ironstorm, Avernii] -> both + core",
+  visibleStrats("Adeptus Astartes", ["Ironstorm Spearhead", "Hammer of Avernii"]),
+  [...coreStrats, ...ironStrats, ...avStrats].sort()
+);
+// Faction changed -> other faction's stratagems hidden, core survives
+check(
+  "strats: Custodes faction -> core only, no AA strats",
+  visibleStrats("Adeptus Custodes", []),
+  [...coreStrats].sort()
+);
+
+// Ordering: detachment-specific before core/common in every phase group,
+// including "Any Phase" — replicate the app's group sort.
+function groupOrderOk(faction, dets, phaseKey) {
+  const visible = data.filter(
+    (it) => matchesSelection(it, faction, dets) && itemPhases(it).includes(phaseKey)
+  );
+  visible.sort((a, b) => displayRank(a) - displayRank(b));
+  const ranks = visible.map(displayRank);
+  return ranks.every((r, i) => i === 0 || r >= ranks[i - 1]) &&
+    new Set(ranks).size > 1; // group actually mixes detachment + core items
+}
+check(
+  "ordering: Fight Phase group mixes det-first then core (Ironstorm)",
+  [groupOrderOk("Adeptus Astartes", ["Ironstorm Spearhead"], "Fight Phase")],
+  [true]
+);
+check(
+  "ordering: 'Any Phase' group det-first then core (Ironstorm)",
+  [groupOrderOk("Adeptus Astartes", ["Ironstorm Spearhead"], "Any Phase")],
+  [true]
+);
+check(
+  "rank: Ancient Fury (detachment) before Command Re-roll (core)",
+  [displayRank(data.find((d) => d.id === "ancient-fury")), displayRank(data.find((d) => d.id === "command-re-roll"))],
+  [0, 1]
+);
+
+if (failures > 0) {
+  console.error(`\n${failures} stratagem test(s) failed`);
+  process.exit(1);
+}
+console.log("All stratagem selection/ordering tests passed.");

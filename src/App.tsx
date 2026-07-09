@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { EnhancementState, Item } from "./types";
-import { PHASES, PHASE_SHORT, SECTIONS, isEnhancement, isEnhancementAvailable, isValidItem, itemPhases } from "./types";
+import { PHASES, PHASE_SHORT, SECTIONS, displayRank, isEnhancement, isEnhancementAvailable, isValidItem, itemPhases, matchesSelection } from "./types";
 import { useLocalStorage } from "./hooks";
 import ItemCard from "./components/ItemCard";
 import Settings from "./components/Settings";
@@ -142,29 +142,11 @@ export default function App() {
         if (!isEnhancementAvailable(it, faction, dets)) return false;
         if (it.visibleInGame !== true) return false;
       }
-      // Faction rules: army rules that belong to a faction are only granted
-      // while that faction is selected in Army Setup (e.g. Oath of Moment).
-      const itemFaction = it.faction ?? "";
-      const isFactionBound = itemFaction !== "" && itemFaction !== "Core";
-      if (
-        (it.itemType === "armyRule" || it.section === "Army Rules") &&
-        isFactionBound &&
-        itemFaction !== faction
-      ) {
-        return false;
-      }
-      // When a faction is selected, hide items from other factions entirely.
-      if (faction && isFactionBound && itemFaction !== faction) return false;
+      // Centralized faction/detachment selection rules (see types.ts).
+      if (!matchesSelection(it, faction, dets)) return false;
       if (favOnly && !isFav(it)) return false;
       if (hideInactive && it.custom && it.active === false) return false;
       if (section && it.section !== section) return false;
-      if (dets.length > 0) {
-        // Enabled detachments + Core items + general items with no detachment.
-        const d = it.detachment ?? "";
-        const relevant =
-          dets.includes(d) || d === "Core" || it.faction === "Core" || d === "";
-        if (!relevant) return false;
-      }
       if (phase) {
         // Current Phase mode: item is relevant if any of its phases match,
         // or it applies to Any Phase. Equipped enhancements with no phase
@@ -212,7 +194,10 @@ export default function App() {
       }
     }
     for (const list of map.values()) {
-      list.sort((a, b) => Number(isFav(b)) - Number(isFav(a)));
+      // Detachment-specific items before core/common; favorites first within each.
+      list.sort(
+        (a, b) => displayRank(a) - displayRank(b) || Number(isFav(b)) - Number(isFav(a))
+      );
     }
     return order.filter((k) => map.has(k)).map((k) => ({ phase: k, items: map.get(k)! }));
     // eslint-disable-next-line react-hooks/exhaustive-deps

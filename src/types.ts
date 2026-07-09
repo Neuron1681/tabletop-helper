@@ -96,6 +96,39 @@ export function isEnhancement(it: Item): boolean {
  *   (Core / detachment-less enhancements stay available).
  * - Faction selected: enhancements belonging to other factions are unavailable.
  */
+/**
+ * Whether an item passes the current faction/detachment selection in the
+ * game view. Centralized and shared with tests.
+ * - Faction army rules are only granted while their faction is selected.
+ * - With a faction selected, other factions' items are hidden entirely.
+ * - With detachment(s) selected, only their items show, plus core/common
+ *   items (detachment "Core", faction "Core", or no detachment at all).
+ * - Never shows items from an unselected detachment or another faction.
+ */
+export function matchesSelection(it: Item, faction: string, dets: string[]): boolean {
+  const f = it.faction ?? "";
+  const factionBound = f !== "" && f !== "Core";
+  if ((it.itemType === "armyRule" || it.section === "Army Rules") && factionBound && f !== faction) {
+    return false;
+  }
+  if (faction && factionBound && f !== faction) return false;
+  if (dets.length > 0) {
+    const d = it.detachment ?? "";
+    if (!(dets.includes(d) || d === "Core" || f === "Core" || d === "")) return false;
+  }
+  return true;
+}
+
+/**
+ * Display order inside a phase group: detachment-specific items first (rank 0),
+ * core/common items second (rank 1). Applies to every phase group including
+ * "Any Phase". Favorites sort within each rank.
+ */
+export function displayRank(it: Item): number {
+  const d = it.detachment ?? "";
+  return d !== "" && d !== "Core" ? 0 : 1;
+}
+
 export function isEnhancementAvailable(it: Item, faction: string, dets: string[]): boolean {
   if (!isEnhancement(it)) return false;
   const f = it.faction ?? "";
