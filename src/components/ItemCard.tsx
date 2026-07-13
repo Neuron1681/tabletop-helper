@@ -1,7 +1,8 @@
 import { useState } from "react";
 import type { Item } from "../types";
-import { PHASE_SHORT, displayText, isEnhancement, itemPhases } from "../types";
+import { PHASE_SHORT, displayStrategy, displayText, hasStrategy, isEnhancement, itemPhases } from "../types";
 import RemoteImage from "./RemoteImage";
+import StrategyMarkdown from "./StrategyMarkdown";
 
 interface Props {
   item: Item;
@@ -16,6 +17,9 @@ interface Props {
   // Text override editing (stored separately as overloadedText)
   onSaveText?: (text: string) => void;
   onResetText?: () => void;
+  // Strategy override editing (stored separately as overloadedStrategy)
+  onSaveStrategy?: (text: string) => void;
+  onResetStrategy?: () => void;
 }
 
 export default function ItemCard({
@@ -29,19 +33,32 @@ export default function ItemCard({
   onToggleActive,
   onSaveText,
   onResetText,
+  onSaveStrategy,
+  onResetStrategy,
 }: Props) {
   const isStrat = item.section === "Stratagems";
   const isEnh = isEnhancement(item);
   const inactive = item.active === false;
   const text = displayText(item);
   const hasOverride = item.overloadedText !== undefined;
+  const strategyText = displayStrategy(item);
+  const showStrategyFeature = hasStrategy(item);
+  const hasStrategyOverride = item.overloadedStrategy !== undefined;
 
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
+  const [stratOpen, setStratOpen] = useState(false);
+  const [editingStrategy, setEditingStrategy] = useState(false);
+  const [stratDraft, setStratDraft] = useState("");
 
   function openEditor() {
     setDraft(text); // editor opens with the currently displayed text
     setEditing(true);
+  }
+
+  function openStrategyEditor() {
+    setStratDraft(strategyText);
+    setEditingStrategy(true);
   }
 
   return (
@@ -141,6 +158,79 @@ export default function ItemCard({
             </div>
           )}
           {item.imageUrl && <RemoteImage src={item.imageUrl} alt={item.name} />}
+
+          {showStrategyFeature && (
+            <div className="strategy-block">
+              <button
+                type="button"
+                className="strategy-toggle"
+                onClick={() => setStratOpen(!stratOpen)}
+                aria-expanded={stratOpen}
+              >
+                <span className="strategy-toggle-label">💡 Strategy</span>
+                <span className={`strategy-chevron ${stratOpen ? "open" : ""}`} aria-hidden="true">
+                  ›
+                </span>
+              </button>
+              {stratOpen && (
+                <div className="strategy-panel">
+                  {editingStrategy ? (
+                    <div className="text-editor">
+                      <textarea
+                        className="form-input form-textarea"
+                        value={stratDraft}
+                        onChange={(e) => setStratDraft(e.target.value)}
+                        aria-label="Edit strategy text"
+                      />
+                      <div className="custom-actions">
+                        <button
+                          className="act-on"
+                          onClick={() => {
+                            onSaveStrategy?.(stratDraft);
+                            setEditingStrategy(false);
+                          }}
+                        >
+                          Save
+                        </button>
+                        {hasStrategyOverride && (
+                          <button
+                            className="del"
+                            onClick={() => {
+                              onResetStrategy?.();
+                              setEditingStrategy(false);
+                            }}
+                            title="Restore the original strategy text"
+                          >
+                            Reset
+                          </button>
+                        )}
+                        <button onClick={() => setEditingStrategy(false)}>Cancel</button>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <StrategyMarkdown text={strategyText} />
+                      {(onSaveStrategy || (onResetStrategy && hasStrategyOverride)) && (
+                        <div className="custom-actions">
+                          {onSaveStrategy && <button onClick={openStrategyEditor}>✎ Edit</button>}
+                          {onResetStrategy && hasStrategyOverride && (
+                            <button
+                              className="del"
+                              onClick={onResetStrategy}
+                              title="Restore the original strategy text"
+                            >
+                              Reset
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
           {isStrat && (
             <button className={`used-btn ${used ? "used-on" : ""}`} onClick={onToggleUsed}>
               {used ? "✓ Used this phase — tap to clear" : "Mark used this phase"}

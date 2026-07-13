@@ -18,7 +18,8 @@
       "Movement Phase",
       "Charge Phase",
       "Opponent's Turn"
-    ]
+    ],
+    "strategy": "**Timing:** \"Command phase,\" not \"your Command phase.\" It can therefore be used during either player's Command phase.\n\nThe targeted Psyker unit selects an enemy within 18\" and visible to an actual Psyker model. The enemy becomes pinned until the start of your next turn:\n\n- -2\" Move.\n- -2 to Charge rolls.\n- Under Telepathy, it also takes a Battle-shock test at -1.\n\n## Best timing: the opponent's Command phase\n\nThe Command phase sequence resolves the normal Battle-shock step before Command-phase abilities. Therefore, if you use Sensory Assault during the opponent's Command phase under Telepathy and they fail the forced test, the normal opportunity to recover has already passed. They remain Battle-shocked throughout their turn:\n\n- OC becomes \"-\".\n- They cannot be targeted by stratagems.\n- They cannot start or complete actions.\n\nThis is one of your strongest mission-control plays.\n\n## Best targets include:\n\n- A unit about to move onto a Vital Link objective.\n- The Twin Lance before it moves and charges.\n- Breachers preparing to advance into firing range.\n- Crisis suits threatening an action or objective.\n\nIt does not impair shooting and does not change the setup distance of a unit arriving from reserves.\n\nAlso remember that the Librarian model itself needs the 18\" range and visibility. A Sternguard standing around a corner cannot supply line of sight for him."
   },
   {
     "id": "armour-of-contempt-librarius",
@@ -57,7 +58,8 @@
     "phases": [
       "Fight Phase",
       "Opponent's Turn"
-    ]
+    ],
+    "strategy": "**Timing:** Any Fight phase, immediately after an enemy selects targets.\n\n**Target:** Any Adeptus Astartes Infantry or Mounted unit within 18\" of an actual friendly Psyker model that was selected as a target.\n\nIt gives attacks against the unit -1 to Hit. Under Pyromancy, the weapons targeting that unit also become Hazardous.\n\nCrucially, the protected unit does not have to be a Psyker unit. Your Librarians can shield:\n\n- Caanok's Terminators.\n- Vanguard Veterans.\n- Scouts, Incursors or Infiltrators.\n- The Sternguard or Librarian Terminators themselves.\n\n## Use Fiery Shield over Armour of Contempt when:\n\n- AP reduction will not change your save.\n- The attackers already push storm-shield Terminators onto their 4++.\n- The enemy has many accurate attacks.\n- Pyromancy is active and Hazardous could inflict meaningful blowback.\n\nUse Armour of Contempt instead when worsening AP gives you an actual one-step save improvement.\n\nFiery Shield can combine with Augmetic Fortitude because Augmetic is used in the Charge phase. It cannot combine with Armour of Contempt or Dropship Extraction on the same unit in that Fight phase."
   },
   {
     "id": "iron-arm",
@@ -76,7 +78,8 @@
     "phases": [
       "Fight Phase",
       "Opponent's Turn"
-    ]
+    ],
+    "strategy": "**Timing:** Any Fight phase — not just yours.\n\n**Target:** Any Adeptus Astartes Infantry unit within 18\" of an actual friendly Psyker model that has not yet fought.\n\nIt adds:\n\n- +1 Strength normally.\n- +2 Strength while Biomancy is active.\n\nThe target does not need to be a Psyker unit, so your Terminator Librarian can empower Caanok's brick if the two units are within 18\".\n\n## Use it only when it changes the wound threshold\n\nUnder Biomancy, thunder hammers rise from S8 to S10.\n\nAgainst current T'au profiles:\n\n- Riptide, T9: S8 wounds on 5+; S10 wounds on 3+. Excellent Iron Arm target.\n- Ghostkeel, T8: S8 wounds on 4+; S10 wounds on 3+. Useful.\n- Twin Lance, T6: S8 and S10 both wound on 3+. Iron Arm provides no wound-roll improvement. Use Ruthless or Cogitated instead.\n\nBecause Iron Arm can be used in the opponent's Fight phase, it can improve a fight-back after being charged. But using it means that same unit cannot receive Armour of Contempt, Fiery Shield or Dropship Extraction in that Fight phase. Survival is usually more important than extra Strength when being attacked first."
   },
   {
     "id": "assail",
@@ -92,7 +95,8 @@
     "notes": "Shooting: your Psyker unit picks an enemy within 18\" and visible (no Lone Operatives) - roll 6D6, each 4+ = 1 mortal wound; Telekinesis active: +1 to each die.",
     "timing": "Your Shooting phase",
     "target": "One Adeptus Astartes Psyker unit that is eligible to shoot",
-    "favorite": false
+    "favorite": false,
+    "strategy": "**Timing:** Your Shooting phase.\n\n**Target:** A Psyker unit that is eligible to shoot.\n\nThe Librarian selects an enemy within 18\" and visible to an actual Psyker model, excluding any unit with Lone Operative. Roll six dice:\n\n- Normally, each 4+ causes one mortal wound: average **3 mortal wounds**.\n- Under Telekinesis, add 1 to every roll: average **4 mortal wounds**.\n\n## Best user: the Terminator Librarian brick\n\nYour Assault Terminators provide almost no conventional shooting, so Assail gives that unit meaningful pre-charge damage without sacrificing a large shooting buff elsewhere.\n\nUse it to:\n\n- Finish a Riptide or Twin Lance model on a few wounds.\n- Remove a small objective unit.\n- Soften an elite target immediately before charging.\n- Generate reliable damage into a good armour/invulnerable save.\n\nDo not routinely use it on the Sternguard–Librarian unit. Assail does not prevent the squad from shooting afterward, but because the unit has already been targeted by a stratagem that phase, it cannot then receive Prescient Precision or Ruthless Butchery. Giving up a buff to an entire ten-model volley for three or four mortal wounds is often a poor exchange.\n\nThe exclusion of Lone Operative is absolute: **Assail cannot target a Ghostkeel at all**, even when the Librarian is within 12\"."
   },
   {
     "id": "prescient-precision",
@@ -108,7 +112,8 @@
     "notes": "Before your Psyker unit shoots: its attacks get [LETHAL HITS] (critical hits auto-wound); Divination active: also [IGNORES COVER].",
     "timing": "Your Shooting phase, before the unit shoots",
     "target": "One Adeptus Astartes Psyker unit not yet selected to shoot this phase",
-    "favorite": false
+    "favorite": false,
+    "strategy": "**Timing:** Your Shooting phase, before the Psyker unit shoots.\n\nIt grants the whole unit Lethal Hits, plus Ignores Cover while Divination is active.\n\n## Primary target: Sternguard plus Fusillade Librarian\n\nUse it when:\n\n- Shooting a high-Toughness target.\n- Shooting a target whose cover materially improves its save.\n- The Sternguard are at full strength, so Ruthless Butchery would provide only +1 Hit.\n- You need to split fire and cannot rely on other target-specific rerolls.\n\nIt is usually poor on the Terminator Librarian brick because almost all the benefit is confined to the Librarian's own limited ranged attacks.\n\n## Fusillade interaction\n\nFusillade gives the unit Anti-Monster 5+ and Anti-Vehicle 5+. A Lethal Hit normally allows you to auto-wound, but in 11th that choice is optional. If the weapon also has Devastating Wounds, you may decline the Lethal auto-wound and make the wound roll, preserving the chance of scoring a critical wound through Anti-5+. Auto-wounding means no wound roll is made, so it cannot trigger Devastating Wounds.\n\nTherefore, do not reflexively remove every hit roll of 6 and place it in the wound pool. Decide by attack weapon:\n\n- a guaranteed ordinary wound is preferable, or\n- rolling for the Fusillade critical wound is worth the risk."
   },
   {
     "id": "prescience",
@@ -451,7 +456,8 @@
     "notes": "Before your Dreadnought/Terminator/Veteran unit shoots or fights: +1 to Hit this phase; if the unit is below Starting Strength, +1 to Wound as well.",
     "timing": "Your Shooting phase or the Fight phase, before the unit shoots/fights",
     "target": "One Adeptus Astartes Dreadnought, Terminator, Bladeguard/Sternguard/Vanguard Veteran Squad unit not yet selected to shoot or fight this phase",
-    "favorite": false
+    "favorite": false,
+    "strategy": "**Timing:** Your Shooting phase or **the Fight phase**. The lack of \"your\" before Fight phase means it can be used during either player's Fight phase.\n\n**Targets:** Dreadnoughts, Terminators, Bladeguard, Sternguard or Vanguard Veterans that have not yet shot or fought.\n\nIt gives +1 to Hit, and if the unit is below Starting Strength, it also gives +1 to Wound.\n\n## Your default offensive stratagem for damaged units\n\nOnce a Terminator or Sternguard model has died, this is normally your strongest general-purpose offensive boost:\n\n- Thunder hammers go from hitting on 3+ to 2+.\n- Both shooting/melee gain +1 to Wound.\n- It does not depend on a specific target keyword.\n\nA wounded Ballistus also counts as below Starting Strength. In 11th, a one-model unit is below Starting Strength once its remaining wounds are below its starting Wounds characteristic. Therefore, a damaged Ballistus receives both +1 Hit and +1 Wound, making this exceptionally strong for one critical lascannon/missile volley.\n\n## Do not use it when:\n\n- Another effect already supplies +1 Hit and the unit is not damaged.\n- A Strength breakpoint from Iron Arm is more valuable.\n- You need a defensive stratagem or Dropship Extraction on that unit in the same Fight phase.\n\nDuring the opponent's Fight phase, you **can** use Ruthless Butchery to improve a Terminator brick's fight-back — but doing so means that brick cannot receive Armour of Contempt, Fiery Shield, Iron Arm or Dropship Extraction during that same Fight phase."
   },
   {
     "id": "dominator-beacon",
@@ -486,7 +492,8 @@
     "notes": "Before your Veteran unit fights: pick [SUSTAINED HITS 1] (extra hits on crits) or [LETHAL HITS] (crits auto-wound) for its melee weapons this phase.",
     "timing": "Your Fight phase, before the unit is selected to fight",
     "target": "One Adeptus Astartes Dreadnought, Terminator, Bladeguard/Sternguard/Vanguard Veteran Squad unit not yet selected to fight this phase",
-    "favorite": false
+    "favorite": false,
+    "strategy": "**Timing:** Your Fight phase only.\n\nIt gives an eligible unit either Sustained Hits 1 or Lethal Hits in melee.\n\nThe correct selection is determined by what the unit already possesses:\n\n## Caanok's Terminator brick\n\nCaanok gives his unit:\n\n- Lethal Hits against Monsters and Vehicles.\n- Sustained Hits 1 against everything else.\n\nTherefore:\n\n- Into a Riptide, Ghostkeel or vehicle: select **Sustained Hits 1**.\n- Into Breachers, Pathfinders, infantry or other non-Monster/Vehicle targets: select **Lethal Hits**.\n\nThat gives the brick both abilities rather than duplicating one.\n\n## Terminator Librarian brick\n\nThe Terminator Librarian's Veil of Time gives its led unit Sustained Hits 1. Select **Lethal Hits** with Cogitated Ferocity rather than duplicating Sustained Hits 1. Numbered abilities such as Sustained Hits 1 do not stack.\n\n## Vanguard Veterans\n\nTheir current Vanguard Assault rule gives their melee weapons Lethal Hits in a turn in which they charged. On a charge turn, Cogitated should therefore supply **Sustained Hits 1**.\n\nOne thunder-hammer wrinkle: Lethal Hits is optional in 11th. When a hammer scores a critical hit, you may decline the automatic wound and roll normally if you would rather fish for a critical wound and Devastating Wounds.\n\n## Ruthless versus Cogitated\n\n- **Damaged brick:** Ruthless Butchery is generally the default because it provides both +1 Hit and +1 Wound.\n- **Full-strength Caanok brick:** Cogitated is attractive because it supplies whichever ability Caanok does not already provide.\n- **Full-strength Librarian brick:** Cogitated's Lethal Hits is often better than Ruthless's lone +1 Hit when attacking something highly durable."
   },
   {
     "id": "augmetic-fortitude",
@@ -506,7 +513,8 @@
     "notes": "Reactive when charged: every attack allocated to your Terminator/Veteran unit has -1 Damage until end of turn - Damage 2 weapons become Damage 1.",
     "timing": "Opponent's Charge phase, just after an enemy unit ends a Charge move",
     "target": "One Terminator or Bladeguard/Sternguard/Vanguard Veteran Squad unit in Engagement Range of that enemy",
-    "favorite": false
+    "favorite": false,
+    "strategy": "**Timing:** Opponent's Charge phase, immediately after an enemy unit ends a Charge move.\n\n**Target:** An eligible veteran unit that is within Engagement Range of the unit that just charged.\n\nIt subtracts 1 from the Damage characteristic of every attack allocated to your unit until the end of the turn.\n\n## Use it when:\n\n- D2 attacks are about to hit Terminators, reducing them to D1.\n- D3 attacks are about to hit storm-shield Terminators, reducing them to D2.\n- Multiple enemy units will attack the same brick during the subsequent Fight phase.\n- The Twin Lance or another melee threat charges an already depleted brick.\n\n## The wording means:\n\n- You cannot use it merely because your unit is already engaged.\n- You cannot use it after **you** charge.\n- It applies against every subsequent attacker that turn, not only the charging unit that triggered it.\n\nBecause this is used in the Charge phase, you can then use one Fight-phase stratagem on the same unit. The premium defensive combination is:\n\n**Augmetic Fortitude in the Charge phase, then Armour of Contempt or Fiery Shield in the Fight phase.**\n\nYou can also use Augmetic Fortitude and later Dropship Extraction, provided your Terminators are no longer engaged at the end of the Fight phase."
   },
   {
     "id": "dropship-extraction",
@@ -526,7 +534,8 @@
     "notes": "End of opponent's Fight phase: lift a disengaged Terminator unit into Strategic Reserves - bring it back from Reserves in a later Movement phase, anywhere legal.",
     "timing": "End of your opponent's Fight phase",
     "target": "One Adeptus Astartes Terminator unit not within Engagement Range of enemy units",
-    "favorite": false
+    "favorite": false,
+    "strategy": "This is the one with the most dangerous wording trap.\n\n**Timing:** End of your opponent's Fight phase.\n\n**Target:** One Terminator unit that is not within Engagement Range.\n\n## What it cannot do\n\n- It cannot respond immediately after the unit is shot.\n- It cannot protect a unit from the opponent's Charge or Fight phases.\n- It cannot extract a unit that remains engaged.\n- It cannot be used at the end of your own Fight phase.\n- It normally cannot target a unit that already received another stratagem during that same Fight phase.\n\nTherefore, if you use Armour of Contempt or Fiery Shield on a brick during the opponent's Fight phase, you have generally closed the Dropship Extraction window for that unit. Armour of Contempt used during the preceding Shooting phase is fine because that was a different phase.\n\n## What it is actually for\n\n### 1. Evacuating a depleted brick\n\nA brick survives the opponent's shooting with three or four Terminators, is not charged, and would almost certainly die next turn. Extract it, deny Purge the Foe an easy kill, and return it somewhere useful later.\n\n### 2. Relocating a refused-flank brick\n\nThe opponent abandons the side containing Caanok's brick. At the end of their Fight phase, lift the brick rather than spending two turns walking across the table.\n\n### 3. Escaping after winning combat\n\nIf the Terminators were charged but destroy every enemy within Engagement Range, they become legal for Extraction at the end of the phase — provided you did not target them with a different Fight-phase stratagem.\n\n### 4. Late-game objective theft\n\nExtract on the opponent's turn, then return from reserves toward a vulnerable objective during a later legal arrival window.\n\nBoth of your attached Terminator units possess Deep Strike throughout the complete attached unit: the Assault Terminators have it, as Caanok has it, and the Terminator Librarian has it. That keeps their re-entry options broad.\n\n## Your previous T'au game\n\nAfter six Steel Font Terminators died in the top of turn one, and the survivors were unengaged at the end of the T'au Fight phase, that was a textbook Extraction decision point.\n\nYou had two options:\n\n- Counterattack the Breachers and Pathfinders immediately.\n- Extract the crippled 465-point anchor, deny further attrition and reintroduce it later.\n\nBecause the opponent was playing Purge the Foe and had already neutralized the brick's long-term anchoring value, I would have strongly considered Extraction. It would not undo the casualties, but it would prevent the opponent from continuing to dismantle the remnants at leisure."
   },
   {
     "id": "spiritus-ferrum",

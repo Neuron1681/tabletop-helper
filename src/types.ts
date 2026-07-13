@@ -41,6 +41,15 @@ export interface Item {
   itemType?: ItemType | string;
   /** User-edited display text (stored separately; original notes never mutated). */
   overloadedText?: string;
+  /**
+   * Optional tactical/strategy commentary, distinct from the official rule
+   * text in `notes`. Markdown-capable subset: `## heading`, blank-line
+   * paragraphs, `- ` bullet lists, and `**bold**`. Rendered collapsed inside
+   * the expanded card, never shown in place of the rules summary.
+   */
+  strategy?: string;
+  /** User-edited strategy override (stored separately; original `strategy` never mutated). */
+  overloadedStrategy?: string;
 }
 
 /** Per-item setup state stored separately so remote JSON reloads never wipe it. */
@@ -86,6 +95,19 @@ export const PHASE_SHORT: Record<string, string> = {
  */
 export function displayText(it: Item): string {
   return it.overloadedText ?? it.notes ?? "";
+}
+
+/**
+ * The strategy commentary shown for an item: prefers the user's override
+ * (`overloadedStrategy`) and falls back to the original `strategy`, which is
+ * never mutated. Empty string when the item has no strategy content.
+ */
+export function displayStrategy(it: Item): string {
+  return it.overloadedStrategy ?? it.strategy ?? "";
+}
+
+export function hasStrategy(it: Item): boolean {
+  return displayStrategy(it).trim().length > 0;
 }
 
 /** All phases an item belongs to, supporting both `phase` and `phases`. */

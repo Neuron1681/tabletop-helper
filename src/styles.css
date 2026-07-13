@@ -468,3 +468,48 @@ select.form-input { appearance: none; }
 .text-editor { margin-bottom: 10px; }
 .text-editor .form-textarea { min-height: 110px; }
 .chip-edited { color: var(--accent); border-color: var(--accent); }
+
+/* ---------- Strategy (tactical commentary, kept visually distinct from
+   the official rule text above it) ---------- */
+.strategy-block { margin-top: 10px; }
+.strategy-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--once);
+  background: rgba(192, 132, 252, 0.08);
+  color: var(--once);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.strategy-toggle-label { display: flex; align-items: center; gap: 6px; }
+.strategy-chevron {
+  display: inline-block;
+  transition: transform 0.15s ease;
+  font-size: 1.1rem;
+}
+.strategy-chevron.open { transform: rotate(90deg); }
+.strategy-panel {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--once);
+  background: rgba(192, 132, 252, 0.06);
+}
+.strategy-markdown { font-size: 0.88rem; line-height: 1.5; color: var(--text); }
+.strategy-heading {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  color: var(--once);
+}
+.strategy-heading:not(:first-child) { margin-top: 14px; }
+.strategy-p { margin: 0 0 10px; }
+.strategy-p:last-child { margin-bottom: 0; }
+.strategy-list { margin: 0 0 10px; padding-left: 20px; }
+.strategy-list:last-child { margin-bottom: 0; }
+.strategy-list li { margin-bottom: 4px; }
+.strategy-panel .custom-actions { margin-top: 12px; }

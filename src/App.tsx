@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { EnhancementState, Item } from "./types";
-import { PHASES, PHASE_SHORT, SECTIONS, displayRank, displayText, isEnhancement, isEnhancementAvailable, isValidItem, itemPhases, matchesSelection } from "./types";
+import { PHASES, PHASE_SHORT, SECTIONS, displayRank, displayStrategy, displayText, isEnhancement, isEnhancementAvailable, isValidItem, itemPhases, matchesSelection } from "./types";
 import { useLocalStorage } from "./hooks";
 import ItemCard from "./components/ItemCard";
 import Settings from "./components/Settings";
@@ -12,7 +12,7 @@ const SAMPLE = sampleData as Item[];
 // Informational version of the bundled catalog (shown in Settings). The
 // bundled data is never persisted, so it cannot go stale; bump this when
 // sampleData.json changes materially so you can tell what a device is running.
-const SAMPLE_DATA_VERSION = 7;
+const SAMPLE_DATA_VERSION = 8;
 
 // TEMP DEBUG: open the app with ?debug in the URL to log per-enhancement
 // filter decisions to the console. Remove when no longer needed.
@@ -35,6 +35,8 @@ export default function App() {
   const [enhState, setEnhState] = useLocalStorage<Record<string, EnhancementState>>("bh:enhState", {});
   // User text overrides, keyed by item id. Originals are never mutated.
   const [overrides, setOverrides] = useLocalStorage<Record<string, string>>("bh:overrides", {});
+  // User strategy overrides, keyed by item id. Original `strategy` is never mutated.
+  const [strategyOverrides, setStrategyOverrides] = useLocalStorage<Record<string, string>>("bh:strategyOverrides", {});
   const [dataVersion, setDataVersion] = useLocalStorage<number>("bh:dataVersion", 0);
   // Game state
   const [used, setUsed] = useLocalStorage<Record<string, boolean>>("bh:used", {});
@@ -67,7 +69,12 @@ export default function App() {
     return base.map((raw) => {
       // Text override overlay: display text prefers overloadedText; the
       // original notes stay untouched in the source data.
-      const it = overrides[raw.id] !== undefined ? { ...raw, overloadedText: overrides[raw.id] } : raw;
+      let it = overrides[raw.id] !== undefined ? { ...raw, overloadedText: overrides[raw.id] } : raw;
+      // Strategy override overlay: same pattern, kept fully separate from
+      // the rule-text override so each can be reset independently.
+      if (strategyOverrides[raw.id] !== undefined) {
+        it = { ...it, overloadedStrategy: strategyOverrides[raw.id] };
+      }
       if (!isEnhancement(it)) return it;
       const s: EnhancementState = it.custom ? {} : (enhState[it.id] ?? {});
       return {
@@ -77,7 +84,7 @@ export default function App() {
         active: s.alive ?? it.active ?? true,
       };
     });
-  }, [baseItems, customItems, enhState, overrides]);
+  }, [baseItems, customItems, enhState, overrides, strategyOverrides]);
 
   // Enhancements available under the current faction/detachment selection
   // (drives the Setup list; the game view applies the same helper below).
@@ -163,7 +170,11 @@ export default function App() {
         if (!relevant) return false;
       }
       if (q) {
-        const hay = [it.name, it.tag, it.faction, it.detachment, displayText(it), it.bearer, ...itemPhases(it)]
+        // Strategy text is included so a stratagem matches on tactical
+        // commentary too, but only ever surfaces the whole card — there is
+        // no separate "strategy match" UI, so this can't leak a snippet
+        // without the card itself matching.
+        const hay = [it.name, it.tag, it.faction, it.detachment, displayText(it), displayStrategy(it), it.bearer, ...itemPhases(it)]
           .filter(Boolean)
           .join(" ")
           .toLowerCase();
@@ -416,6 +427,12 @@ export default function App() {
                       const next = { ...overrides };
                       delete next[it.id];
                       setOverrides(next);
+                    }}
+                    onSaveStrategy={(text) => setStrategyOverrides({ ...strategyOverrides, [it.id]: text })}
+                    onResetStrategy={() => {
+                      const next = { ...strategyOverrides };
+                      delete next[it.id];
+                      setStrategyOverrides(next);
                     }}
                   />
                 ))}
