@@ -5,6 +5,7 @@ import { useLocalStorage } from "./hooks";
 import ItemCard from "./components/ItemCard";
 import Settings from "./components/Settings";
 import SetupPanel from "./components/SetupPanel";
+import PsychicDisciplinePicker from "./components/PsychicDisciplinePicker";
 import sampleData from "./data/sampleData.json";
 
 const SAMPLE = sampleData as Item[];
@@ -12,7 +13,11 @@ const SAMPLE = sampleData as Item[];
 // Informational version of the bundled catalog (shown in Settings). The
 // bundled data is never persisted, so it cannot go stale; bump this when
 // sampleData.json changes materially so you can tell what a device is running.
-const SAMPLE_DATA_VERSION = 8;
+const SAMPLE_DATA_VERSION = 9;
+
+// Id of the Librarius Conclave "Select Psychic Discipline" reminder, which
+// gets the interactive discipline-picker widget instead of a generic card.
+const PSYCHIC_DISCIPLINE_ITEM_ID = "select-psychic-discipline";
 
 // TEMP DEBUG: open the app with ?debug in the URL to log per-enhancement
 // filter decisions to the console. Remove when no longer needed.
@@ -40,6 +45,11 @@ export default function App() {
   const [dataVersion, setDataVersion] = useLocalStorage<number>("bh:dataVersion", 0);
   // Game state
   const [used, setUsed] = useLocalStorage<Record<string, boolean>>("bh:used", {});
+  // Active psychic discipline for the current battle round (Librarius
+  // Conclave). Same persistence pattern as every other piece of game state;
+  // there's no battle-round counter in the app yet, so this is cleared by
+  // the existing "Reset game state" control (see resetGameState below).
+  const [discipline, setDiscipline] = useLocalStorage<string>("bh:discipline", "");
   // UI state
   const [query, setQuery] = useState("");
   const [phase, setPhase] = useState<string>("");
@@ -240,8 +250,9 @@ export default function App() {
   }
 
   function resetGameState() {
-    if (confirm("Reset game state? Clears used-this-phase flags. Your data, favorites and setup are kept.")) {
+    if (confirm("Reset game state? Clears used-this-phase flags and the active psychic discipline. Your data, favorites and setup are kept.")) {
       setUsed({});
+      setDiscipline("");
     }
   }
 
@@ -434,6 +445,15 @@ export default function App() {
                       delete next[it.id];
                       setStrategyOverrides(next);
                     }}
+                    extra={
+                      it.id === PSYCHIC_DISCIPLINE_ITEM_ID ? (
+                        <PsychicDisciplinePicker
+                          selected={discipline}
+                          onSelect={setDiscipline}
+                          onClear={() => setDiscipline("")}
+                        />
+                      ) : undefined
+                    }
                   />
                 ))}
               </section>

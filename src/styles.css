@@ -513,3 +513,39 @@ select.form-input { appearance: none; }
 .strategy-list:last-child { margin-bottom: 0; }
 .strategy-list li { margin-bottom: 4px; }
 .strategy-panel .custom-actions { margin-top: 12px; }
+
+/* ---------- Psychic discipline picker (Librarius Conclave) ---------- */
+.discipline-picker { margin-top: 10px; margin-bottom: 4px; }
+.discipline-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.discipline-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--card-edge);
+  background: var(--bg2);
+  text-align: left;
+}
+.discipline-name { font-weight: 700; font-size: 0.92rem; color: var(--text); }
+.discipline-effect { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+.discipline-card.on {
+  border-color: var(--accent2);
+  background: rgba(79, 140, 255, 0.14);
+}
+.discipline-card.on .discipline-name { color: var(--accent2); }
+.discipline-active-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.discipline-active-label b { color: var(--accent2); }

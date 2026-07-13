@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ReactNode } from "react";
 import type { Item } from "../types";
 import { PHASE_SHORT, displayStrategy, displayText, hasStrategy, isEnhancement, itemPhases } from "../types";
 import RemoteImage from "./RemoteImage";
@@ -20,6 +21,10 @@ interface Props {
   // Strategy override editing (stored separately as overloadedStrategy)
   onSaveStrategy?: (text: string) => void;
   onResetStrategy?: () => void;
+  // Optional item-specific widget rendered in the normal expanded body,
+  // above the Strategy block. Used by one-off interactive items (e.g. the
+  // psychic discipline picker) without adding item-type branching here.
+  extra?: ReactNode;
 }
 
 export default function ItemCard({
@@ -35,6 +40,7 @@ export default function ItemCard({
   onResetText,
   onSaveStrategy,
   onResetStrategy,
+  extra,
 }: Props) {
   const isStrat = item.section === "Stratagems";
   const isEnh = isEnhancement(item);
@@ -158,6 +164,8 @@ export default function ItemCard({
             </div>
           )}
           {item.imageUrl && <RemoteImage src={item.imageUrl} alt={item.name} />}
+
+          {extra}
 
           {showStrategyFeature && (
             <div className="strategy-block">
