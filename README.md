@@ -54,7 +54,7 @@ Tip: test production PWA behavior with `npm run build && npm run preview` (diffe
 
 ## Your data
 
-Edit `src/data/sampleData.json` (rebuild needed), or host a JSON file anywhere (GitHub Gist raw URL, Dropbox direct link, any static host with CORS) and load it via **Settings → Load data from URL**. Entry format:
+Edit `src/data/data.json` (rebuild needed), or host a JSON file anywhere (GitHub Gist raw URL, Dropbox direct link, any static host with CORS) and load it via **Settings → Load data from URL**. Entry format:
 
 ```json
 {
@@ -151,7 +151,7 @@ battle-helper/
     ├── types.ts               # Item schema, phases, sections
     ├── hooks.ts               # useLocalStorage
     ├── styles.css             # Dark theme, mobile-first
-    ├── data/sampleData.json   # Editable placeholder data
+    ├── data/data.json         # Editable placeholder data
     └── components/
         ├── ItemCard.tsx       # Card + expanded detail view
         ├── RemoteImage.tsx    # Lazy remote image w/ loading & error states
@@ -160,6 +160,6 @@ battle-helper/
 
 ## localStorage keys
 
-Base catalog vs user overlays: the bundled sample data is **never persisted** — it always comes fresh from the build, so editing `sampleData.json` and rebuilding takes effect immediately. Only remote JSON catalogs are cached.
+Base catalog vs user overlays: the bundled sample data is **never persisted** — it always comes fresh from the build, so editing `data.json` and rebuilding takes effect immediately. Only remote JSON catalogs are cached.
 
 `bh:data` (cached remote catalog only), `bh:dataUrl` (saved remote URL), `bh:dataVersion` (bundled data version stamp), `bh:favs` (favorites), `bh:custom` (custom reminders), `bh:enhState` (equipped/bearer/alive per enhancement), `bh:detachments` (enabled detachments), `bh:used` / `bh:cp` / `bh:round` (game state). "Reset game state" clears only the game state; Settings → Developer/Troubleshooting has finer-grained clearing tools, including "Clear everything and reload".

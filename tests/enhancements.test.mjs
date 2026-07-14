@@ -14,7 +14,7 @@ const mod = await import(
   "data:text/javascript;base64," + Buffer.from(bundled.outputFiles[0].text).toString("base64")
 );
 const { isEnhancementAvailable, isEnhancement } = mod;
-const data = JSON.parse(readFileSync("src/data/sampleData.json", "utf8"));
+const data = JSON.parse(readFileSync("src/data/data.json", "utf8"));
 const enh = data.filter(isEnhancement);
 const names = (faction, dets) =>
   enh.filter((it) => isEnhancementAvailable(it, faction, dets)).map((it) => it.id).sort();

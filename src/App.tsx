@@ -6,13 +6,13 @@ import ItemCard from "./components/ItemCard";
 import Settings from "./components/Settings";
 import SetupPanel from "./components/SetupPanel";
 import PsychicDisciplinePicker from "./components/PsychicDisciplinePicker";
-import sampleData from "./data/sampleData.json";
+import sampleData from "./data/data.json";
 
 const SAMPLE = sampleData as Item[];
 
 // Informational version of the bundled catalog (shown in Settings). The
 // bundled data is never persisted, so it cannot go stale; bump this when
-// sampleData.json changes materially so you can tell what a device is running.
+// data.json changes materially so you can tell what a device is running.
 const SAMPLE_DATA_VERSION = 9;
 
 // Id of the Librarius Conclave "Select Psychic Discipline" reminder, which
