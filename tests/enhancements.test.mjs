@@ -35,18 +35,24 @@ const ironstorm = ["adept-of-the-omnissiah", "master-of-machine-war", "target-au
 const avernii = ["iron-laurel", "medusan-roar", "spiritus-ferrum", "steel-font"];
 const fulguris = ["bellicose-weapon-spirits", "raptorial-cogitator-core"];
 const allAA = [...librarius, ...ironstorm, ...avernii, ...fulguris].sort();
+const moritoi = ["interred-expertise", "auramite-sarcophagus"];
+const tharanatoi = ["mnemo-locked-shrine-cipher", "efficient-aggression"];
+const allCustodes = [...moritoi, ...tharanatoi].sort();
+const everything = [...allAA, ...allCustodes].sort();
 
 // 1. No detachment selected -> all faction-valid enhancements visible (browse mode)
 check("faction AA, no detachment -> all AA enhancements", names("Adeptus Astartes", []), allAA);
-check("no faction, no detachment -> everything", names("", []), allAA);
+check("no faction, no detachment -> everything", names("", []), everything);
 check("dets=[Fulguris Task Force] -> only Fulguris", names("Adeptus Astartes", ["Fulguris Task Force"]), [...fulguris].sort());
+check("dets=[Might of the Moritoi] -> only Moritoi", names("Adeptus Custodes", ["Might of the Moritoi"]), [...moritoi].sort());
+check("dets=[Tharanatoi Hammerblow] -> only Tharanatoi", names("Adeptus Custodes", ["Tharanatoi Hammerblow"]), [...tharanatoi].sort());
 
 // 2. Detachment selected -> only that detachment's enhancements
 check("dets=[Librarius Conclave] -> only Librarius", names("Adeptus Astartes", ["Librarius Conclave"]), [...librarius].sort());
 check("dets=[Ironstorm Spearhead] -> only Ironstorm", names("Adeptus Astartes", ["Ironstorm Spearhead"]), [...ironstorm].sort());
 
-// 3. Faction changed -> incompatible enhancements hidden
-check("faction Custodes -> no AA enhancements", names("Adeptus Custodes", []), []);
+// 3. Faction changed -> incompatible enhancements hidden (only Custodes enhancements remain)
+check("faction Custodes -> only Custodes enhancements (no AA)", names("Adeptus Custodes", []), allCustodes);
 
 // 4. Multiple detachments -> union of their enhancements
 check(
@@ -80,6 +86,8 @@ const libStrats = strats.filter((s) => s.detachment === "Librarius Conclave").ma
 const ironStrats = strats.filter((s) => s.detachment === "Ironstorm Spearhead").map((s) => s.id);
 const avStrats = strats.filter((s) => s.detachment === "Hammer of Avernii").map((s) => s.id);
 const fulgStrats = strats.filter((s) => s.detachment === "Fulguris Task Force").map((s) => s.id);
+const moritoiStrats = strats.filter((s) => s.detachment === "Might of the Moritoi").map((s) => s.id);
+const tharStrats = strats.filter((s) => s.detachment === "Tharanatoi Hammerblow").map((s) => s.id);
 
 // No detachment selected -> all faction-valid detachment stratagems + core
 check(
@@ -99,11 +107,17 @@ check(
   visibleStrats("Adeptus Astartes", ["Ironstorm Spearhead", "Hammer of Avernii"]),
   [...coreStrats, ...ironStrats, ...avStrats].sort()
 );
-// Faction changed -> other faction's stratagems hidden, core survives
+// Faction changed -> other faction's (AA) stratagems hidden; Custodes detachment strats + core survive
 check(
-  "strats: Custodes faction -> core only, no AA strats",
+  "strats: Custodes faction -> Custodes detachment strats + core, no AA strats",
   visibleStrats("Adeptus Custodes", []),
-  [...coreStrats].sort()
+  [...coreStrats, ...moritoiStrats, ...tharStrats].sort()
+);
+// Custodes detachment selected -> only its strats + core (never the other Custodes detachment or AA)
+check(
+  "strats: dets=[Might of the Moritoi] -> Moritoi + core only",
+  visibleStrats("Adeptus Custodes", ["Might of the Moritoi"]),
+  [...coreStrats, ...moritoiStrats].sort()
 );
 
 // Ordering: detachment-specific before core/common in every phase group,

@@ -1040,5 +1040,246 @@
       "Movement Phase",
       "Opponent's Turn"
     ]
+  },
+  {
+    "id": "march-of-the-honoured-dead",
+    "section": "Detachment Rules",
+    "itemType": "detachmentRule",
+    "name": "March of the Honoured Dead",
+    "cp": "",
+    "tag": "Detachment Rule",
+    "faction": "Adeptus Custodes",
+    "detachment": "Might of the Moritoi",
+    "imageUrl": "",
+    "notes": "Always active for friendly Adeptus Custodes Walker units: they have +2\" Move, and +1 to advance rolls and charge rolls. This detachment has the ARMOURY tag and cannot be taken with another ARMOURY detachment.",
+    "timing": "Passive - always active",
+    "target": "Friendly Adeptus Custodes Walker units",
+    "favorite": false,
+    "phases": [
+      "Movement Phase",
+      "Charge Phase"
+    ]
+  },
+  {
+    "id": "interred-expertise",
+    "section": "Enhancements",
+    "itemType": "enhancement",
+    "name": "Interred Expertise",
+    "cp": "",
+    "tag": "Enhancement",
+    "faction": "Adeptus Custodes",
+    "detachment": "Might of the Moritoi",
+    "bearer": "",
+    "optional": true,
+    "visibleInGame": false,
+    "active": true,
+    "imageUrl": "",
+    "notes": "Adeptus Custodes Walker unit only. This unit's attacks can re-roll hit rolls of 1 and re-roll wound rolls of 1 - applies to both its shooting and its melee attacks.",
+    "timing": "Passive - always active (bearer must be an Adeptus Custodes Walker unit)",
+    "target": "The bearer (an Adeptus Custodes Walker unit)",
+    "favorite": false,
+    "phases": [
+      "Shooting Phase",
+      "Fight Phase"
+    ]
+  },
+  {
+    "id": "auramite-sarcophagus",
+    "section": "Enhancements",
+    "itemType": "enhancement",
+    "name": "Auramite Sarcophagus",
+    "cp": "",
+    "tag": "Enhancement",
+    "faction": "Adeptus Custodes",
+    "detachment": "Might of the Moritoi",
+    "bearer": "",
+    "optional": true,
+    "visibleInGame": false,
+    "active": true,
+    "imageUrl": "",
+    "notes": "Adeptus Custodes Walker unit only. When you target this unit with the Crushing Impact stratagem, that use is -1 CP (Crushing Impact is used in your Charge phase after a charge move).",
+    "timing": "Your Charge phase, when using the Crushing Impact stratagem on the bearer (bearer must be an Adeptus Custodes Walker unit)",
+    "target": "The bearer (an Adeptus Custodes Walker unit)",
+    "favorite": false,
+    "phases": [
+      "Charge Phase"
+    ]
+  },
+  {
+    "id": "flawless-construction",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Flawless Construction",
+    "cp": "1CP",
+    "tag": "Epic Deed",
+    "faction": "Adeptus Custodes",
+      "detachment": "Might of the Moritoi",
+      "imageUrl": "images/strat_moritoi_flawlessConstruction.png",
+    "notes": "Reactive: when an enemy unit targets your Adeptus Custodes Walker unit (opponent's Shooting phase or either Fight phase), attacks made against your unit with a Strength greater than your unit's Toughness have -1 to wound rolls.",
+    "timing": "Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly Adeptus Custodes Walker unit",
+    "target": "That Adeptus Custodes Walker unit",
+    "favorite": false,
+    "phases": [
+      "Shooting Phase",
+      "Fight Phase",
+      "Opponent's Turn"
+    ]
+  },
+  {
+    "id": "unstoppable-advance",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Unstoppable Advance",
+    "cp": "1CP",
+    "tag": "Battle Tactic",
+    "faction": "Adeptus Custodes",
+    "detachment": "Might of the Moritoi",
+    "imageUrl": "images/strat_moritoi_unstoppableAdvance.png",
+    "notes": "Movement: after picking an Adeptus Custodes Walker unit to move, that unit has MOBILE - keep it in mind through your Shooting and Charge phases this turn.",
+    "timing": "Your Movement phase, when a friendly Adeptus Custodes Walker unit is selected to move",
+    "target": "That Adeptus Custodes Walker unit",
+    "favorite": false,
+    "phases": [
+      "Movement Phase",
+      "Shooting Phase",
+      "Charge Phase"
+    ]
+  },
+  {
+    "id": "prioritised-eradication",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Prioritised Eradication",
+    "cp": "1CP",
+    "tag": "Battle Tactic",
+    "faction": "Adeptus Custodes",
+    "detachment": "Might of the Moritoi",
+    "imageUrl": "images/strat_moritoi_prioritisedEradication.png",
+    "notes": "Shooting: after picking a Telemon Heavy Dreadnought to shoot, its Arachnus Storm Cannon weapons have [RAPID FIRE 6] and its Iliastus Accelerator Culverin weapons have [RAPID FIRE 2] for the phase.",
+    "timing": "Your Shooting phase, when a friendly Telemon Heavy Dreadnought unit is selected to shoot",
+    "target": "That Telemon Heavy Dreadnought unit",
+    "favorite": false,
+    "phases": [
+      "Shooting Phase"
+    ]
+  },
+  {
+    "id": "the-hammer-falls",
+    "section": "Detachment Rules",
+    "itemType": "detachmentRule",
+    "name": "The Hammer Falls",
+    "cp": "",
+    "tag": "Detachment Rule",
+    "faction": "Adeptus Custodes",
+    "detachment": "Tharanatoi Hammerblow",
+    "imageUrl": "",
+    "notes": "If a friendly Adeptus Custodes Terminator unit made an ingress move this turn (set up in your Movement phase), that unit can re-roll charge rolls. This detachment has the LIONS tag and cannot be taken with another LIONS detachment.",
+    "timing": "Charge phase, for a Terminator unit that made an ingress move this turn",
+    "target": "Friendly Adeptus Custodes Terminator units that made an ingress move this turn",
+    "favorite": false,
+    "phases": [
+      "Movement Phase",
+      "Charge Phase"
+    ]
+  },
+  {
+    "id": "mnemo-locked-shrine-cipher",
+    "section": "Enhancements",
+    "itemType": "enhancement",
+    "name": "Mnemo-locked Shrine Cipher",
+    "cp": "",
+    "tag": "Enhancement",
+    "faction": "Adeptus Custodes",
+    "detachment": "Tharanatoi Hammerblow",
+    "bearer": "",
+    "optional": true,
+    "visibleInGame": false,
+    "active": true,
+    "imageUrl": "",
+    "notes": "Adeptus Custodes Terminator model only. In your first Movement phase, this unit can make an ingress move.",
+    "timing": "Your first Movement phase (bearer must be an Adeptus Custodes Terminator model)",
+    "target": "The bearer (an Adeptus Custodes Terminator model)",
+    "favorite": false,
+    "phases": [
+      "Movement Phase"
+    ]
+  },
+  {
+    "id": "efficient-aggression",
+    "section": "Enhancements",
+    "itemType": "enhancement",
+    "name": "Efficient Aggression",
+    "cp": "",
+    "tag": "Enhancement",
+    "faction": "Adeptus Custodes",
+    "detachment": "Tharanatoi Hammerblow",
+    "bearer": "",
+    "optional": true,
+    "visibleInGame": false,
+    "active": true,
+    "imageUrl": "",
+    "notes": "Adeptus Custodes Terminator model only. Once per turn, per army: in your opponent's Shooting phase, after an enemy unit has shot, if this unit lost a wound from those attacks, it can make a surge move of up to D6+1\".",
+    "timing": "Your opponent's Shooting phase, after an enemy unit has shot (once per turn, per army; bearer must be an Adeptus Custodes Terminator model)",
+    "target": "The bearer (an Adeptus Custodes Terminator model)",
+    "favorite": false,
+    "phases": [
+      "Opponent's Turn"
+    ]
+  },
+  {
+    "id": "hardened-resolve",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Hardened Resolve",
+    "cp": "1CP",
+    "tag": "Epic Deed",
+    "faction": "Adeptus Custodes",
+    "detachment": "Tharanatoi Hammerblow",
+    "imageUrl": "images/strat_hammerblow_hardenedResolve.png",
+    "notes": "Reactive: when an enemy unit targets your Adeptus Custodes Terminator unit (opponent's Shooting phase or the Fight phase), that unit has +1 Toughness.",
+    "timing": "Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly Adeptus Custodes Terminator unit",
+    "target": "That Adeptus Custodes Terminator unit",
+    "favorite": false,
+    "phases": [
+      "Shooting Phase",
+      "Fight Phase",
+      "Opponent's Turn"
+    ]
+  },
+  {
+    "id": "unleash-the-lions",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Unleash the Lions",
+    "cp": "1CP",
+    "tag": "Battle Tactic",
+    "faction": "Adeptus Custodes",
+    "detachment": "Tharanatoi Hammerblow",
+    "imageUrl": "images/strat_hammerblow_unleashTheLions.png",
+    "notes": "Command: split one on-battlefield Allarus Custodians / Aquilon Custodians unit into separate single-model units, each with a starting strength of 1.",
+    "timing": "Your Command phase",
+    "target": "One friendly Allarus Custodians / Aquilon Custodians unit that is on the battlefield",
+    "favorite": false,
+    "phases": [
+      "Command Phase"
+    ]
+  },
+  {
+    "id": "electroexorcist-saturation",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Electroexorcist Saturation",
+    "cp": "1CP",
+    "tag": "Battle Tactic",
+    "faction": "Adeptus Custodes",
+    "detachment": "Tharanatoi Hammerblow",
+    "imageUrl": "images/strat_hammerblow_electroexorcistSaturation.png",
+    "notes": "Shooting: after picking an Adeptus Custodes Terminator unit to shoot, its Ballistus Grenade Launcher weapons have D3+3 Attacks for the phase.",
+    "timing": "Your Shooting phase, when a friendly Adeptus Custodes Terminator unit is selected to shoot",
+    "target": "That Adeptus Custodes Terminator unit",
+    "favorite": false,
+    "phases": [
+      "Shooting Phase"
+    ]
   }
 ]
