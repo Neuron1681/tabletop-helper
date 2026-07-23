@@ -920,5 +920,125 @@
     "timing": "Before the battle",
     "target": "",
     "favorite": false
+  },
+  {
+    "id": "skystrike",
+    "section": "Detachment Rules",
+    "itemType": "detachmentRule",
+    "name": "Skystrike",
+    "cp": "",
+    "tag": "Detachment Rule",
+    "faction": "Adeptus Astartes",
+    "detachment": "Fulguris Task Force",
+    "imageUrl": "",
+    "notes": "Two rules. (1) Always active: friendly Land Speeder and Storm Speeder Hailstrike / Storm Speeder Hammerstrike / Storm Speeder Thunderstrike units have the SPEEDER keyword. (2) In your first Movement phase, friendly SPEEDER units can make an ingress move.",
+    "timing": "Passive keyword grant is always active; the ingress move is made in your first Movement phase",
+    "target": "Friendly Land Speeder / Storm Speeder Hailstrike / Hammerstrike / Thunderstrike units (gain SPEEDER); friendly SPEEDER units (first Movement phase ingress move)",
+    "favorite": false,
+    "phases": [
+      "Movement Phase",
+      "Any Phase"
+    ]
+  },
+  {
+    "id": "bellicose-weapon-spirits",
+    "section": "Enhancements",
+    "itemType": "enhancement",
+    "name": "Bellicose Weapon Spirits",
+    "cp": "",
+    "tag": "Enhancement",
+    "faction": "Adeptus Astartes",
+    "detachment": "Fulguris Task Force",
+    "bearer": "",
+    "optional": true,
+    "visibleInGame": false,
+    "active": true,
+    "imageUrl": "",
+    "notes": "Speeder unit only. This unit can re-roll Damage rolls and re-roll the roll used to determine the Attacks (A) characteristic of a weapon - applies to both its shooting and its melee attacks.",
+    "timing": "Passive - always active (bearer must be a Speeder unit)",
+    "target": "The bearer (a Speeder unit)",
+    "favorite": false,
+    "phases": [
+      "Shooting Phase",
+      "Fight Phase"
+    ]
+  },
+  {
+    "id": "raptorial-cogitator-core",
+    "section": "Enhancements",
+    "itemType": "enhancement",
+    "name": "Raptorial Cogitator Core",
+    "cp": "",
+    "tag": "Enhancement",
+    "faction": "Adeptus Astartes",
+    "detachment": "Fulguris Task Force",
+    "bearer": "",
+    "optional": true,
+    "visibleInGame": false,
+    "active": true,
+    "imageUrl": "",
+    "notes": "Speeder unit only. This unit's ranged attacks have [IGNORES COVER] - the target cannot use the benefit of Cover against them.",
+    "timing": "Passive - always active (bearer must be a Speeder unit); applies to ranged attacks",
+    "target": "The bearer (a Speeder unit)",
+    "favorite": false,
+    "phases": [
+      "Shooting Phase"
+    ]
+  },
+  {
+    "id": "data-link-augury",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Data-Link Augury",
+    "cp": "1CP",
+    "tag": "Battle Tactic",
+    "faction": "Adeptus Astartes",
+    "detachment": "Fulguris Task Force",
+    "imageUrl": "images/strat_fulguris_dataLinkAugury.png",
+    "notes": "Shooting: after a friendly Speeder unit is selected to shoot, select one enemy unit within 24\" of it. That enemy unit has +6\" detection range until your unit has shot.",
+    "timing": "Your Shooting phase, when a friendly Speeder unit is selected to shoot",
+    "target": "That Speeder unit",
+    "favorite": false,
+    "phases": [
+      "Shooting Phase"
+    ]
+  },
+  {
+    "id": "reactive-evasion",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Reactive Evasion",
+    "cp": "1CP",
+    "tag": "Strategic Ploy",
+    "faction": "Adeptus Astartes",
+    "detachment": "Fulguris Task Force",
+    "imageUrl": "images/strat_fulguris_reactiveEvasion.png",
+    "notes": "Reactive: in your opponent's Movement phase, when an enemy unit ends a move within 8\" of your friendly unengaged Speeder unit, that Speeder unit can make a normal move of up to D3+3\".",
+    "timing": "Your opponent's Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged Speeder unit",
+    "target": "That Speeder unit",
+    "favorite": false,
+    "phases": [
+      "Opponent's Turn"
+    ]
+  },
+  {
+    "id": "anti-grav-surge",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Anti-Grav Surge",
+    "cp": "1CP",
+    "tag": "Strategic Ploy",
+    "faction": "Adeptus Astartes",
+    "detachment": "Fulguris Task Force",
+    "imageUrl": "images/strat_fulguris_antiGravSurge.png",
+    "notes": "End of your opponent's Fight phase: place one friendly unengaged Speeder unit into Strategic Reserves - bring it back from Reserves in a later Movement phase, anywhere legal.",
+    "timing": "End of your opponent's Fight phase",
+    "target": "One friendly unengaged Speeder unit",
+    "favorite": false,
+    "phases": [
+      "Fight Phase",
+      "Movement Phase",
+      "Opponent's Turn"
+    ]
   }
 ]

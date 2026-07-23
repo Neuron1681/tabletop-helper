@@ -33,11 +33,13 @@ function check(label, actual, expected) {
 const librarius = ["celerity", "fusillade", "obfuscation", "prescience"];
 const ironstorm = ["adept-of-the-omnissiah", "master-of-machine-war", "target-augury-web", "the-flesh-is-weak"];
 const avernii = ["iron-laurel", "medusan-roar", "spiritus-ferrum", "steel-font"];
-const allAA = [...librarius, ...ironstorm, ...avernii].sort();
+const fulguris = ["bellicose-weapon-spirits", "raptorial-cogitator-core"];
+const allAA = [...librarius, ...ironstorm, ...avernii, ...fulguris].sort();
 
 // 1. No detachment selected -> all faction-valid enhancements visible (browse mode)
-check("faction AA, no detachment -> all 12 AA enhancements", names("Adeptus Astartes", []), allAA);
+check("faction AA, no detachment -> all AA enhancements", names("Adeptus Astartes", []), allAA);
 check("no faction, no detachment -> everything", names("", []), allAA);
+check("dets=[Fulguris Task Force] -> only Fulguris", names("Adeptus Astartes", ["Fulguris Task Force"]), [...fulguris].sort());
 
 // 2. Detachment selected -> only that detachment's enhancements
 check("dets=[Librarius Conclave] -> only Librarius", names("Adeptus Astartes", ["Librarius Conclave"]), [...librarius].sort());
@@ -77,12 +79,13 @@ const coreStrats = strats.filter((s) => s.detachment === "Core").map((s) => s.id
 const libStrats = strats.filter((s) => s.detachment === "Librarius Conclave").map((s) => s.id);
 const ironStrats = strats.filter((s) => s.detachment === "Ironstorm Spearhead").map((s) => s.id);
 const avStrats = strats.filter((s) => s.detachment === "Hammer of Avernii").map((s) => s.id);
+const fulgStrats = strats.filter((s) => s.detachment === "Fulguris Task Force").map((s) => s.id);
 
 // No detachment selected -> all faction-valid detachment stratagems + core
 check(
   "strats: AA faction, no dets -> all AA detachment strats + core",
   visibleStrats("Adeptus Astartes", []),
-  [...coreStrats, ...libStrats, ...ironStrats, ...avStrats].sort()
+  [...coreStrats, ...libStrats, ...ironStrats, ...avStrats, ...fulgStrats].sort()
 );
 // Detachment selected -> only its strats + core (never unselected detachments)
 check(
