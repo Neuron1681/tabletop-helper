@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import type { Item } from "../types";
 import { PHASE_SHORT, displayStrategy, displayText, hasStrategy, isEnhancement, itemPhases } from "../types";
+import ItemIcon from "./ItemIcon";
 import RemoteImage from "./RemoteImage";
 import StrategyMarkdown from "./StrategyMarkdown";
 
@@ -71,7 +72,7 @@ export default function ItemCard({
     <div className={`card ${used ? "card-used" : ""} ${inactive ? "card-inactive" : ""}`}>
       <button className="card-main" onClick={onToggleExpand} aria-expanded={expanded}>
         <div className="card-left">
-          {item.cp ? <span className="cp-badge">{item.cp}</span> : <span className="cp-badge cp-none">—</span>}
+          <ItemIcon item={item} />
         </div>
         <div className="card-body">
           <div className="card-title-row">
@@ -145,6 +146,12 @@ export default function ItemCard({
             text && <p className="detail-notes">{text}</p>
           )}
 
+          {item.cp && (
+            <div className="detail-row">
+              <span className="detail-label">◈ Cost</span>
+              <span className="detail-value cost">{item.cp}</span>
+            </div>
+          )}
           {item.timing && (
             <div className="detail-row">
               <span className="detail-label">⏱ When</span>

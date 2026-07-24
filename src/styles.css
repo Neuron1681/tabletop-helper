@@ -169,21 +169,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
   min-height: 64px;
 }
 .card-left { flex: 0 0 auto; }
-.cp-badge {
+/* Type icon badge (left margin): colour-coded glyph per item type. */
+.type-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 46px;
+  width: 46px;
   height: 46px;
-  padding: 0 6px;
   border-radius: 10px;
-  background: #2b2410;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  font-weight: 800;
-  font-size: 0.95rem;
+  background: color-mix(in srgb, currentColor 12%, var(--bg));
+  border: 1px solid currentColor;
 }
-.cp-none { opacity: 0.25; border-color: var(--card-edge); color: var(--muted); }
+.type-icon svg { width: 24px; height: 24px; display: block; }
+.type-stratagem { color: var(--accent); }
+.type-enhancement { color: var(--once); }
+.type-armyRule { color: var(--good); }
+.type-detachmentRule { color: var(--accent2); }
+.type-unitReminder { color: #5ec8e0; }
+.type-mission { color: var(--bad); }
+.type-note { color: var(--muted); }
 .card-body { min-width: 0; }
 .card-name { font-weight: 650; font-size: 1rem; }
 .card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
@@ -252,6 +256,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .detail-row { display: flex; gap: 8px; margin-bottom: 6px; font-size: 0.88rem; }
 .detail-label { flex: 0 0 84px; color: var(--muted); }
 .detail-value.timing { color: var(--accent); font-weight: 600; }
+.detail-value.cost { color: var(--accent); font-weight: 700; }
 .used-btn {
   width: 100%;
   height: 48px;
