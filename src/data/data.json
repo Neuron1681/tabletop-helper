@@ -1499,5 +1499,262 @@
     "chips": [
       "Shoot"
     ]
+  },
+  {
+    "id": "against-all-odds",
+    "section": "Detachment Rules",
+    "itemType": "detachmentRule",
+    "name": "Against All Odds",
+    "cp": "",
+    "tag": "Detachment Rule",
+    "faction": "Adeptus Custodes",
+    "detachment": "Lions of the Emperor",
+    "imageUrl": "images/detachmentRule_lions.png",
+    "notes": "Passive: each time a model in an Adeptus Custodes unit from your army (excluding Vehicles) makes an attack, if there are no other friendly units within 6\" of that unit, add 1 to the Hit roll and add 1 to the Wound roll for that attack.",
+    "timing": "Passive - always active, checked each time an eligible model makes an attack",
+    "target": "Friendly Adeptus Custodes units (excluding Vehicles) with no other friendly unit within 6\"",
+    "favorite": false,
+    "phases": [
+      "Shooting Phase",
+      "Fight Phase",
+      "Opponent's Turn"
+    ],
+    "chips": [
+      "Shoot",
+      "Fight"
+    ]
+  },
+  {
+    "id": "superior-creation",
+    "section": "Enhancements",
+    "itemType": "enhancement",
+    "name": "Superior Creation",
+    "cp": "",
+    "tag": "Enhancement",
+    "faction": "Adeptus Custodes",
+    "detachment": "Lions of the Emperor",
+    "bearer": "",
+    "optional": true,
+    "visibleInGame": false,
+    "active": true,
+    "imageUrl": "images/enhancement_lions_superiorCreation.png",
+    "notes": "Adeptus Custodes Infantry model only. The first time the bearer is destroyed, roll one D6 at the end of the phase - on a 2+, set the bearer back up on the battlefield, as close as possible to where it was destroyed and not within Engagement Range of one or more enemy units, with its full wounds remaining.",
+    "timing": "End of the phase in which the bearer is first destroyed this battle (bearer must be an Adeptus Custodes Infantry model)",
+    "target": "The bearer",
+    "favorite": false,
+    "phases": [
+      "Any Phase"
+    ],
+    "chips": [
+      "Any"
+    ]
+  },
+  {
+    "id": "praesidius",
+    "section": "Enhancements",
+    "itemType": "enhancement",
+    "name": "Praesidius",
+    "cp": "",
+    "tag": "Enhancement",
+    "faction": "Adeptus Custodes",
+    "detachment": "Lions of the Emperor",
+    "bearer": "",
+    "optional": true,
+    "visibleInGame": false,
+    "active": true,
+    "imageUrl": "",
+    "notes": "Adeptus Custodes model only. The bearer has the Lone Operative ability (can't be targeted by ranged attacks unless the attacker is within 12\") and the Stealth ability (-1 to be hit by ranged attacks).",
+    "timing": "Passive - always active (bearer must be an Adeptus Custodes model)",
+    "target": "The bearer",
+    "favorite": false,
+    "phases": [
+      "Shooting Phase",
+      "Opponent's Turn"
+    ],
+    "chips": [
+      "Shoot"
+    ]
+  },
+  {
+    "id": "fierce-conqueror",
+    "section": "Enhancements",
+    "itemType": "enhancement",
+    "name": "Fierce Conqueror",
+    "cp": "",
+    "tag": "Enhancement",
+    "faction": "Adeptus Custodes",
+    "detachment": "Lions of the Emperor",
+    "bearer": "",
+    "optional": true,
+    "visibleInGame": false,
+    "active": true,
+    "imageUrl": "",
+    "notes": "Shield-Captain model only. At the start of the Fight phase, until the end of the phase, add 2 to the Attacks characteristic of melee weapons equipped by the bearer for every 5 enemy models within 6\" of the bearer (rounding down).",
+    "timing": "Start of the Fight phase, until the end of the phase (bearer must be a Shield-Captain)",
+    "target": "The bearer's melee weapons",
+    "favorite": false,
+    "phases": [
+      "Fight Phase"
+    ],
+    "chips": [
+      "Fight"
+    ]
+  },
+  {
+    "id": "admonimortis",
+    "section": "Enhancements",
+    "itemType": "enhancement",
+    "name": "Admonimortis",
+    "cp": "",
+    "tag": "Enhancement",
+    "faction": "Adeptus Custodes",
+    "detachment": "Lions of the Emperor",
+    "bearer": "",
+    "optional": true,
+    "visibleInGame": false,
+    "active": true,
+    "imageUrl": "images/enhancement_lions_admonimortis.png",
+    "notes": "Shield-Captain model only. Improve the Strength characteristic of melee weapons equipped by the bearer by 3, and improve the Armour Penetration and Damage characteristics of those weapons by 1.",
+    "timing": "Passive - always active (bearer must be a Shield-Captain)",
+    "target": "The bearer's melee weapons",
+    "favorite": false,
+    "phases": [
+      "Fight Phase"
+    ],
+    "chips": [
+      "Fight"
+    ]
+  },
+  {
+    "id": "gilded-champion",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Gilded Champion",
+    "cp": "1CP",
+    "tag": "Strategic Ploy",
+    "faction": "Adeptus Custodes",
+    "detachment": "Lions of the Emperor",
+    "imageUrl": "images/strat_lions_gildedChampions.png",
+    "notes": "Reactive: just after an Adeptus Custodes Character model uses a datasheet ability that can only be used once per battle, that model can use the same ability one additional time during the battle (but not in the same phase). Restriction: cannot be used on the same Character model more than once per battle.",
+    "timing": "Any phase, just after an Adeptus Custodes Character model from your army has used an ability on its datasheet that states it can only be used 'once per battle'",
+    "target": "That Adeptus Custodes Character model",
+    "favorite": false,
+    "phases": [
+      "Any Phase"
+    ],
+    "chips": [
+      "Any"
+    ]
+  },
+  {
+    "id": "defiant-to-the-last",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Defiant to the Last",
+    "cp": "1CP",
+    "tag": "Strategic Ploy",
+    "faction": "Adeptus Custodes",
+    "detachment": "Lions of the Emperor",
+    "imageUrl": "images/strat_lions_defiantToTheLast.png",
+    "notes": "Reactive, Fight phase: just after an enemy unit has selected its targets, until the end of the phase, each time a model in your targeted unit is destroyed (if that model has not fought this phase), roll one D6, adding 2 if that model has the Character keyword - on a 4+, do not remove it from play; the destroyed model can fight after the attacking unit has finished making its attacks (treated as having 1 wound remaining), and is then removed from play.",
+    "timing": "Fight phase, just after an enemy unit has selected its targets",
+    "target": "One Adeptus Custodes unit from your army that was selected as the target of one or more of the attacking unit's attacks",
+    "favorite": false,
+    "phases": [
+      "Fight Phase",
+      "Opponent's Turn"
+    ],
+    "chips": [
+      "Fight"
+    ]
+  },
+  {
+    "id": "peerless-warrior",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Peerless Warrior",
+    "cp": "1CP",
+    "tag": "Battle Tactic",
+    "faction": "Adeptus Custodes",
+    "detachment": "Lions of the Emperor",
+    "imageUrl": "images/strat_lions_peerlessWarrior.png",
+    "notes": "Fight phase: pick an Adeptus Custodes unit from your army that has not been selected to fight this phase - until the end of the phase, melee weapons equipped by models in that unit have the [PRECISION] ability (put wounds straight onto an enemy Character even while it's attached to a unit).",
+    "timing": "Fight phase, before the unit is selected to fight",
+    "target": "One Adeptus Custodes unit from your army that has not been selected to fight this phase",
+    "favorite": false,
+    "phases": [
+      "Fight Phase",
+      "Opponent's Turn"
+    ],
+    "chips": [
+      "Fight"
+    ]
+  },
+  {
+    "id": "unleash-the-lions-loe",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Unleash the Lions",
+    "cp": "1CP",
+    "tag": "Strategic Ploy",
+    "faction": "Adeptus Custodes",
+    "detachment": "Lions of the Emperor",
+    "imageUrl": "images/strat_lions_unleashTheLions.png",
+    "notes": "Command: split one on-battlefield Allarus Custodians / Aquilon Custodians unit into separate single-model units, each with a Starting Strength of 1.",
+    "timing": "Your Command phase",
+    "target": "One Allarus Custodians or Aquilon Custodians unit from your army that is on the battlefield",
+    "favorite": false,
+    "phases": [
+      "Command Phase"
+    ],
+    "chips": [
+      "Command"
+    ]
+  },
+  {
+    "id": "manoeuvre-and-fire",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Manoeuvre and Fire",
+    "cp": "1CP",
+    "tag": "Strategic Ploy",
+    "faction": "Adeptus Custodes",
+    "detachment": "Lions of the Emperor",
+    "imageUrl": "images/strat_lions_manoeuvreAndFire.png",
+    "notes": "Movement: just after your Adeptus Custodes unit Falls Back, until the end of the turn that unit is eligible to shoot and eligible to declare a charge this turn, despite having Fallen Back.",
+    "timing": "Your Movement phase, just after an Adeptus Custodes unit from your army Falls Back",
+    "target": "That Adeptus Custodes unit",
+    "favorite": false,
+    "phases": [
+      "Movement Phase",
+      "Shooting Phase",
+      "Charge Phase"
+    ],
+    "chips": [
+      "Move"
+    ]
+  },
+  {
+    "id": "swift-as-the-eagle",
+    "section": "Stratagems",
+    "itemType": "stratagem",
+    "name": "Swift as the Eagle",
+    "cp": "1CP",
+    "tag": "Strategic Ploy",
+    "faction": "Adeptus Custodes",
+    "detachment": "Lions of the Emperor",
+    "imageUrl": "images/strat_lions_swiftAsTheEagle.png",
+    "notes": "Reactive: just after an enemy unit has shot, one Adeptus Custodes unit from your army (excluding Vehicles) that was selected as the target of one or more of its attacks can make a Normal move of up to D6\".",
+    "timing": "Your opponent's Shooting phase, just after an enemy unit has shot",
+    "target": "One Adeptus Custodes unit from your army (excluding Vehicle units) that was selected as the target of one or more of the attacking unit's attacks",
+    "favorite": false,
+    "phases": [
+      "Shooting Phase",
+      "Opponent's Turn"
+    ],
+    "chips": [
+      "Shoot",
+      "Opponent"
+    ]
   }
 ]

@@ -37,7 +37,8 @@ const fulguris = ["bellicose-weapon-spirits", "raptorial-cogitator-core"];
 const allAA = [...librarius, ...ironstorm, ...avernii, ...fulguris].sort();
 const moritoi = ["interred-expertise", "auramite-sarcophagus"];
 const tharanatoi = ["mnemo-locked-shrine-cipher", "efficient-aggression"];
-const allCustodes = [...moritoi, ...tharanatoi].sort();
+const lions = ["superior-creation", "praesidius", "fierce-conqueror", "admonimortis"];
+const allCustodes = [...moritoi, ...tharanatoi, ...lions].sort();
 const everything = [...allAA, ...allCustodes].sort();
 
 // 1. No detachment selected -> all faction-valid enhancements visible (browse mode)
@@ -46,6 +47,7 @@ check("no faction, no detachment -> everything", names("", []), everything);
 check("dets=[Fulguris Task Force] -> only Fulguris", names("Adeptus Astartes", ["Fulguris Task Force"]), [...fulguris].sort());
 check("dets=[Might of the Moritoi] -> only Moritoi", names("Adeptus Custodes", ["Might of the Moritoi"]), [...moritoi].sort());
 check("dets=[Tharanatoi Hammerblow] -> only Tharanatoi", names("Adeptus Custodes", ["Tharanatoi Hammerblow"]), [...tharanatoi].sort());
+check("dets=[Lions of the Emperor] -> only Lions", names("Adeptus Custodes", ["Lions of the Emperor"]), [...lions].sort());
 
 // 2. Detachment selected -> only that detachment's enhancements
 check("dets=[Librarius Conclave] -> only Librarius", names("Adeptus Astartes", ["Librarius Conclave"]), [...librarius].sort());
@@ -88,6 +90,7 @@ const avStrats = strats.filter((s) => s.detachment === "Hammer of Avernii").map(
 const fulgStrats = strats.filter((s) => s.detachment === "Fulguris Task Force").map((s) => s.id);
 const moritoiStrats = strats.filter((s) => s.detachment === "Might of the Moritoi").map((s) => s.id);
 const tharStrats = strats.filter((s) => s.detachment === "Tharanatoi Hammerblow").map((s) => s.id);
+const lionsStrats = strats.filter((s) => s.detachment === "Lions of the Emperor").map((s) => s.id);
 
 // No detachment selected -> all faction-valid detachment stratagems + core
 check(
@@ -111,13 +114,18 @@ check(
 check(
   "strats: Custodes faction -> Custodes detachment strats + core, no AA strats",
   visibleStrats("Adeptus Custodes", []),
-  [...coreStrats, ...moritoiStrats, ...tharStrats].sort()
+  [...coreStrats, ...moritoiStrats, ...tharStrats, ...lionsStrats].sort()
 );
 // Custodes detachment selected -> only its strats + core (never the other Custodes detachment or AA)
 check(
   "strats: dets=[Might of the Moritoi] -> Moritoi + core only",
   visibleStrats("Adeptus Custodes", ["Might of the Moritoi"]),
   [...coreStrats, ...moritoiStrats].sort()
+);
+check(
+  "strats: dets=[Lions of the Emperor] -> Lions + core only (not Tharanatoi's duplicate-named Unleash the Lions)",
+  visibleStrats("Adeptus Custodes", ["Lions of the Emperor"]),
+  [...coreStrats, ...lionsStrats].sort()
 );
 
 // Ordering: detachment-specific before core/common in every phase group,

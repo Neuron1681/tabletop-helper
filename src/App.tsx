@@ -13,7 +13,7 @@ const SAMPLE = sampleData as Item[];
 // Informational version of the bundled catalog (shown in Settings). The
 // bundled data is never persisted, so it cannot go stale; bump this when
 // data.json changes materially so you can tell what a device is running.
-const SAMPLE_DATA_VERSION = 9;
+const SAMPLE_DATA_VERSION = 10;
 
 // Id of the Librarius Conclave "Select Psychic Discipline" reminder, which
 // gets the interactive discipline-picker widget instead of a generic card.
