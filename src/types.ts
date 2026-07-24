@@ -1,3 +1,6 @@
+import type { Phase } from "./phases";
+import { PHASE_TO_CHIP } from "./phases";
+
 export type ItemType =
   | "stratagem"
   | "enhancement"
@@ -13,6 +16,13 @@ export interface Item {
   phase?: string;
   /** Multi-phase support; takes precedence over `phase` if present. */
   phases?: string[];
+  /**
+   * Phase chip(s) displayed on the card. Distinct from `phases`, which drives
+   * the phase-tab filter and may list every phase an effect applies in; `chips`
+   * holds only the phase(s) worth surfacing as a label (usually the activation
+   * phase from `timing`). Values reference the Phase enum.
+   */
+  chips?: Phase[];
   name: string;
   cp?: string;
   tag?: string;
@@ -114,6 +124,16 @@ export function hasStrategy(it: Item): boolean {
 export function itemPhases(it: Item): string[] {
   if (it.phases && it.phases.length > 0) return it.phases;
   return it.phase ? [it.phase] : [];
+}
+
+/**
+ * Phase chip labels to render on the card. Prefers the explicit `chips` field;
+ * falls back to mapping `itemPhases` through PHASE_TO_CHIP so custom items
+ * (which set phases but no chips) still show a phase label.
+ */
+export function itemChips(it: Item): string[] {
+  if (it.chips && it.chips.length > 0) return it.chips;
+  return itemPhases(it).map((p) => PHASE_TO_CHIP[p] ?? p);
 }
 
 export function isEnhancement(it: Item): boolean {

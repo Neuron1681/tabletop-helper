@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import type { Item } from "../types";
-import { PHASE_SHORT, displayStrategy, displayText, hasStrategy, isEnhancement, itemPhases } from "../types";
+import { displayStrategy, displayText, hasStrategy, isEnhancement, itemChips } from "../types";
 import ItemIcon from "./ItemIcon";
 import RemoteImage from "./RemoteImage";
 import StrategyMarkdown from "./StrategyMarkdown";
@@ -79,21 +79,9 @@ export default function ItemCard({
             <span className="card-name">{item.name}</span>
           </div>
           <div className="card-tags">
-            {itemPhases(item).map((p) => (
-              <span key={p} className="chip chip-phase">{PHASE_SHORT[p] ?? p}</span>
+            {itemChips(item).map((c) => (
+              <span key={c} className="chip chip-phase">{c}</span>
             ))}
-            {item.tag && <span className="chip">{item.tag}</span>}
-            {item.oncePerPhase && <span className="chip chip-once">1/phase</span>}
-            {item.oncePerBattle && <span className="chip chip-once">1/battle</span>}
-            {(item.detachment || item.faction) && (
-              <span className="chip chip-faction">{item.detachment || item.faction}</span>
-            )}
-            {item.bearer && <span className="chip">{item.bearer}</span>}
-            {item.custom && <span className="chip">Custom</span>}
-            {hasOverride && <span className="chip chip-edited">edited</span>}
-            {inactive && (
-              <span className="chip chip-inactive">{isEnh ? "Bearer dead" : "Inactive"}</span>
-            )}
           </div>
           {!expanded && text && <div className="card-note">{text}</div>}
         </div>

@@ -201,17 +201,23 @@ export default function App() {
   }, [allItems, query, phase, section, favOnly, favs, dets, hideInactive, faction]);
 
   // Group results by phase, in game order. Multi-phase items appear in each
-  // of their phase groups; unphased items go last under "General".
+  // of their phase groups; unphased items go last under "General". There is no
+  // standalone "Any Phase" group: any-phase items fold into the selected phase,
+  // or (with no phase selected) into every real phase group.
   const groups = useMemo(() => {
-    const order: string[] = [...PHASES, "General"];
+    const realPhases = (PHASES as readonly string[]).filter((p) => p !== "Any Phase");
+    const order: string[] = [...realPhases, "General"];
     const map = new Map<string, Item[]>();
     for (const it of filtered) {
-      const ps = itemPhases(it).filter((p) => (PHASES as readonly string[]).includes(p));
+      let ps = itemPhases(it).filter((p) => (PHASES as readonly string[]).includes(p));
+      // "Any Phase" is not a group of its own — such items belong to every phase.
+      if (ps.includes("Any Phase")) {
+        ps = [...new Set([...ps.filter((p) => p !== "Any Phase"), ...realPhases])];
+      }
       let keys = ps.length > 0 ? ps : ["General"];
       if (phase) {
-        // Prefer the exact phase group over Any Phase so items tagged with
-        // both (e.g. "use in Command, active all round") appear only once.
-        keys = keys.includes(phase) ? [phase] : keys.filter((k) => k === "Any Phase");
+        // With a phase selected, show each relevant item once, under that phase.
+        keys = keys.includes(phase) ? [phase] : ["General"];
       }
       if (keys.length === 0) keys = ["General"];
       for (const key of keys) {
@@ -369,7 +375,7 @@ export default function App() {
             </div>
 
             <div className="chip-row" role="tablist" aria-label="Phase filter">
-              {PHASES.map((p) => (
+              {PHASES.filter((p) => p !== "Any Phase").map((p) => (
                 <button
                   key={p}
                   className={`phase-chip ${phase === p ? "on" : ""}`}
@@ -408,7 +414,7 @@ export default function App() {
           <main className="list">
             {phase && (
               <div className="phase-mode-banner">
-                Showing <b>{phase}</b> + Any Phase items
+                Showing <b>{phase}</b>
                 <button className="link-btn" onClick={() => setPhase("")}>show all</button>
               </div>
             )}
